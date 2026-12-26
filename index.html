@@ -156,6 +156,61 @@ const perfilSalvo=store.get('perfil',null);
 if(perfilSalvo){$('nome').textContent=perfilSalvo.nome;$('bio').textContent=perfilSalvo.bio}
 const salvarOriginal=$('salvar').onclick;
 $('salvar').onclick=()=>{salvarOriginal();store.set('perfil',{nome:$('nome').textContent,bio:$('bio').textContent})};
+
+// Contas, login e IDs de usuário (guardados neste aparelho)
+const usuariosBase=[
+ {id:1,nome:'Marina Alves',usuario:'marina.alves'},
+ {id:2,nome:'Caio Nunes',usuario:'caio.nunes'},
+ {id:3,nome:'Lia Souza',usuario:'lia.souza'},
+ {id:4,nome:'Theo Lima',usuario:'theo.lima'},
+ {id:5,nome:'Bia Rocha',usuario:'bia.rocha'}];
+const hash=t=>{let h=0;for(const c of t)h=(h*31+c.charCodeAt(0))>>>0;return h.toString(36)};
+let contas=store.get('contas',[]);
+const sessao=()=>store.get('sessao',null);
+const telaLogin=document.createElement('div');
+telaLogin.style.cssText='position:fixed;inset:0;z-index:10;background:#fff;color:#14161f;font-family:Figtree,sans-serif;display:flex;align-items:center;justify-content:center;padding:24px;box-sizing:border-box';
+telaLogin.innerHTML=`<form style="width:100%;max-width:360px;display:grid;gap:12px">
+<h1 style="margin:0;font-size:40px;font-weight:800;color:#2340d9;text-align:center">revela</h1>
+<p id="subLogin" style="margin:0;text-align:center;color:#5a5e6e">Entre na sua conta</p>
+<input id="lgNome" placeholder="Nome completo" aria-label="Nome completo" hidden style="min-height:48px;border:1px solid #d9dbe3;border-radius:12px;padding:0 14px;font-size:16px">
+<input id="lgUsuario" placeholder="Usuário (ex.: jonatas.napivoski)" aria-label="Usuário" autocomplete="username" style="min-height:48px;border:1px solid #d9dbe3;border-radius:12px;padding:0 14px;font-size:16px">
+<input id="lgSenha" type="password" placeholder="Senha" aria-label="Senha" autocomplete="current-password" style="min-height:48px;border:1px solid #d9dbe3;border-radius:12px;padding:0 14px;font-size:16px">
+<p id="lgErro" role="alert" style="margin:0;color:#c62828;font-size:14px"></p>
+<button id="lgEntrar" style="min-height:48px;border:0;border-radius:12px;background:#2340d9;color:#fff;font:700 15px Figtree,sans-serif">Entrar</button>
+<button type="button" id="lgAlternar" style="min-height:44px;border:0;background:none;color:#2340d9;font:600 14px Figtree,sans-serif">Não tem conta? Criar conta</button>
+</form>`;
+document.body.append(telaLogin);
+let criando=false;
+const q=id=>telaLogin.querySelector('#'+id);
+q('lgAlternar').onclick=()=>{criando=!criando;q('lgNome').hidden=!criando;
+ q('subLogin').textContent=criando?'Crie sua conta':'Entre na sua conta';
+ q('lgEntrar').textContent=criando?'Criar conta':'Entrar';
+ q('lgAlternar').textContent=criando?'Já tem conta? Entrar':'Não tem conta? Criar conta';q('lgErro').textContent=''};
+function aplicarSessao(){const c=sessao();telaLogin.hidden=!!c;if(!c)return;
+ $('nome').textContent=c.nome;
+ document.querySelector('#perfil div[style*="color:#5a5e6e"]').textContent='@'+c.usuario+' · ID '+c.id;
+ store.set('perfil',{nome:c.nome,bio:$('bio').textContent})}
+telaLogin.querySelector('form').onsubmit=e=>{e.preventDefault();
+ const usuario=q('lgUsuario').value.trim().toLowerCase().replace(/^@/,'').replace(/\s+/g,'.'),senha=q('lgSenha').value;
+ const erro=t=>q('lgErro').textContent=t;
+ if(!/^[a-z0-9._]{3,30}$/.test(usuario))return erro('Usuário precisa ter de 3 a 30 letras, números, ponto ou _.');
+ if(senha.length<4)return erro('Senha precisa ter pelo menos 4 caracteres.');
+ if(criando){const nome=q('lgNome').value.trim();if(!nome)return erro('Escreva seu nome.');
+  if(usuariosBase.some(u=>u.usuario===usuario)||contas.some(u=>u.usuario===usuario))return erro('Esse usuário já existe. Escolha outro.');
+  const id=1000+contas.length+1,conta={id,nome,usuario,senha:hash(senha)};contas.push(conta);store.set('contas',contas);
+  store.set('sessao',{id,nome,usuario});aplicarSessao();return}
+ const conta=contas.find(u=>u.usuario===usuario);
+ if(!conta)return erro('Conta não encontrada. Crie uma conta primeiro.');
+ if(conta.senha!==hash(senha))return erro('Senha incorreta.');
+ store.set('sessao',{id:conta.id,nome:conta.nome,usuario:conta.usuario});aplicarSessao()};
+// IDs na busca de pessoas
+[...$('pessoas').children].forEach((li,i)=>{const u=usuariosBase[i];if(u)li.innerHTML='<b>'+u.nome+'</b> <span style="color:#5a5e6e">@'+u.usuario+' · ID '+u.id+'</span>'});
+// Sair da conta no perfil
+const sair=document.createElement('button');sair.textContent='Sair da conta';
+sair.style.cssText='min-height:44px;border:1px solid #d9dbe3;border-radius:12px;background:#fff;color:#c62828;font:600 13px Figtree,sans-serif;width:100%;margin-top:8px';
+sair.onclick=()=>{localStorage.removeItem('revela-sessao');aplicarSessao()};
+$('partilhar').after(sair);
+aplicarSessao();
 </script>
 </body>
 </html>
