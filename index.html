@@ -110,6 +110,49 @@ $('filtro').oninput=filtrar;
 new MutationObserver(filtrar).observe($('baloes'),{childList:true});
 const raiz=$('msgs').parentElement;
 if(window.visualViewport)visualViewport.addEventListener('resize',()=>{raiz.style.height=visualViewport.height+'px';$('baloes').scrollTop=1e9});
+
+// Interações do feed e stories
+const store={get(k,d){try{return JSON.parse(localStorage.getItem('revela-'+k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem('revela-'+k,JSON.stringify(v))}catch(e){}}};
+let curtidas=store.get('curtidas',{}),comentarios=store.get('comentarios',{});
+document.querySelectorAll('main article').forEach((a,i)=>{
+ const btns=a.querySelectorAll('button'),cont=a.querySelector('b'),base=parseInt(cont.textContent)||0;
+ const caixa=document.createElement('div');caixa.hidden=true;caixa.style.cssText='display:grid;gap:8px';
+ const lista=document.createElement('div');lista.style.cssText='display:grid;gap:6px;font-size:14px';
+ const linha=document.createElement('div');linha.style.cssText='display:flex;gap:8px';
+ const inp=document.createElement('input');inp.placeholder='Escreva um comentário';inp.setAttribute('aria-label','Comentário');inp.style.cssText='flex:1;min-width:0;min-height:44px;border:1px solid #d9dbe3;border-radius:22px;padding:0 14px';
+ const ok=document.createElement('button');ok.textContent='Enviar';ok.style.cssText='min-height:44px;padding:0 16px;border:0;border-radius:22px;background:#2340d9;color:#fff;font-weight:600';
+ linha.append(inp,ok);caixa.append(lista,linha);a.append(caixa);
+ const render=()=>{lista.replaceChildren(...(comentarios[i]||[]).map(c=>{const d=document.createElement('div');const b=document.createElement('b');b.textContent='Você ';d.append(b,document.createTextNode(c));return d}))};
+ const pintar=()=>{const on=!!curtidas[i];btns[0].textContent=on?'Curtido':'Curtir';btns[0].setAttribute('aria-pressed',on);btns[0].style.background=on?'#2340d9':'#fff';btns[0].style.color=on?'#fff':'#14161f';cont.textContent=(base+(on?1:0))+' curtidas'};
+ btns[0].onclick=()=>{curtidas[i]=!curtidas[i];store.set('curtidas',curtidas);pintar()};
+ btns[1].onclick=()=>{caixa.hidden=!caixa.hidden;if(!caixa.hidden)inp.focus()};
+ const enviar=()=>{const t=inp.value.trim();if(!t)return;(comentarios[i]=comentarios[i]||[]).push(t);store.set('comentarios',comentarios);inp.value='';render()};
+ ok.onclick=enviar;inp.onkeydown=e=>{if(e.key==='Enter')enviar()};
+ btns[2].onclick=async()=>{const dados={title:'revela',text:a.querySelector('div div').textContent+' no revela',url:location.href};
+   try{if(navigator.share)await navigator.share(dados);else{await navigator.clipboard.writeText(location.href);btns[2].textContent='Link copiado';setTimeout(()=>btns[2].textContent='Enviar',2000)}}catch(e){}};
+ pintar();render();
+});
+// Stories: visualizador em tela cheia
+const storyBtns=[...document.querySelectorAll('nav[aria-label="Stories"] button')];
+const tela=document.createElement('div');tela.hidden=true;tela.setAttribute('role','dialog');tela.setAttribute('aria-label','Story');
+tela.style.cssText='position:fixed;inset:0;z-index:6;background:#000;color:#fff;display:flex;flex-direction:column';
+tela.innerHTML='<div style="height:4px;background:#fff4;margin:12px;border-radius:2px"><div id="barraStory" style="height:100%;width:0;background:#fff;border-radius:2px"></div></div><div style="display:flex;justify-content:space-between;align-items:center;padding:0 16px"><b id="quemStory"></b><button id="fecharStory" aria-label="Fechar story" style="min-height:44px;min-width:44px;border:0;background:none;color:#fff;font-size:22px">✕</button></div><div id="fundoStory" style="flex:1;margin:12px;border-radius:16px"></div>';
+document.body.append(tela);
+let atual=0,timer=null,inicio=0;
+function mostrarStory(n){atual=(n+storyBtns.length)%storyBtns.length;const b=storyBtns[atual];
+ tela.querySelector('#quemStory').textContent=b.textContent.trim();
+ tela.querySelector('#fundoStory').style.background=b.querySelector('span span').style.background;
+ const barra=tela.querySelector('#barraStory');barra.style.transition='none';barra.style.width='0';
+ requestAnimationFrame(()=>{barra.style.transition='width 5s linear';barra.style.width='100%'});
+ clearTimeout(timer);timer=setTimeout(()=>mostrarStory(atual+1),5000)}
+storyBtns.forEach((b,i)=>b.onclick=()=>{if(i===0){ir(2);return}tela.hidden=false;mostrarStory(i)});
+tela.querySelector('#fecharStory').onclick=()=>{tela.hidden=true;clearTimeout(timer)};
+tela.querySelector('#fundoStory').onclick=e=>mostrarStory(atual+(e.clientX<innerWidth/2?-1:1));
+// Perfil salvo
+const perfilSalvo=store.get('perfil',null);
+if(perfilSalvo){$('nome').textContent=perfilSalvo.nome;$('bio').textContent=perfilSalvo.bio}
+const salvarOriginal=$('salvar').onclick;
+$('salvar').onclick=()=>{salvarOriginal();store.set('perfil',{nome:$('nome').textContent,bio:$('bio').textContent})};
 </script>
 </body>
 </html>
