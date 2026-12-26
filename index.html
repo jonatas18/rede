@@ -265,6 +265,19 @@ function fotoFinal(){if(!fotoImg)return url;const W=1080,H=1350,c=document.creat
  ctx.drawImage(fotoImg,(W-w*k)/2+dx*k,(H-h*k)/2+dy*k,w*k,h*k);return c.toDataURL('image/jpeg',.9)}
 const enviarOriginal=$('enviar').onclick;
 $('enviar').onclick=()=>{if(fotoImg)url=fotoFinal();enviarOriginal();fotoImg=null;editor.hidden=true};
+
+// Foto de perfil: tocar no avatar para trocar
+avatarEl.style.cursor='pointer';avatarEl.title='Trocar foto do perfil';
+avatarEl.setAttribute('role','button');avatarEl.setAttribute('aria-label','Trocar foto do perfil');
+const seletorFoto=document.createElement('input');seletorFoto.type='file';seletorFoto.accept='image/*';seletorFoto.hidden=true;
+document.body.append(seletorFoto);
+avatarEl.onclick=()=>seletorFoto.click();
+seletorFoto.onchange=e=>{const f=e.target.files[0];if(!f)return;
+ const i=new Image();i.onload=()=>{const c=document.createElement('canvas');c.width=c.height=400;
+  const m=Math.min(i.naturalWidth,i.naturalHeight);
+  c.getContext('2d').drawImage(i,(i.naturalWidth-m)/2,(i.naturalHeight-m)/2,m,m,0,0,400,400);
+  pf.foto=c.toDataURL('image/jpeg',.85);store.set('perfilCompleto',pf);aplicarPerfil()};
+ i.src=URL.createObjectURL(f);e.target.value=''};
 </script>
 </body>
 </html>
