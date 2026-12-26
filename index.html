@@ -652,6 +652,19 @@ abas[2].addEventListener('click',carregarReels);
 $('video').addEventListener('change',()=>setTimeout(carregarReels,2500));
 setInterval(()=>{if(!$('reels').hidden)carregarReels()},30000);
 
+
+// Perfil responsivo
+const estiloPerfil=document.createElement('style');
+estiloPerfil.textContent=`
+#perfil{box-sizing:border-box;width:100%;max-width:560px;margin:0 auto;padding:16px clamp(12px,4vw,24px) 24px}
+#perfil>div:first-child{width:clamp(80px,26vw,110px)!important;height:clamp(80px,26vw,110px)!important}
+#perfil h2{font-size:clamp(18px,5vw,24px);overflow-wrap:anywhere}
+#perfil button{width:100%}
+#grade{grid-template-columns:repeat(3,1fr)!important;gap:3px!important}
+#grade>*{aspect-ratio:1;min-width:0}
+@media(max-width:380px){#perfil{padding:12px 10px 20px}}
+`;
+document.head.append(estiloPerfil);
 </script>
 </body>
 </html>
