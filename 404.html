@@ -669,6 +669,11 @@ async function mostrarContadores(){const eu=sessao();if(!eu)return;
  }catch(e){}}
 mostrarContadores();setInterval(mostrarContadores,10000);
 abas[4].addEventListener('click',mostrarContadores);
+
+// Reels: sempre os vídeos publicados pelos usuários
+abas[2].addEventListener('click',carregarReels);
+$('video').addEventListener('change',()=>setTimeout(carregarReels,2500));
+setInterval(()=>{if(!$('reels').hidden)carregarReels()},30000);
 </script>
 </body>
 </html>
