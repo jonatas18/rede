@@ -483,6 +483,23 @@ postar=async function(t,img){const eu=sessao();if(!eu||!conversaAtual)return;
 $('achar').oninput=listar;
 $('abrirMsg').addEventListener('click',async()=>{await sincronizarContas();listar()});
 setInterval(()=>{if(!$('chat').hidden)carregarMensagens()},5000);
+
+// Busca refeita de forma simples e direta
+async function buscarUsuarios(){const termo=$('q').value.toLowerCase().trim().replace(/^@/,'');
+ let lista=[];
+ try{const r=await fetch(DB+'/contas.json');const dados=await r.json();
+  if(dados)lista=Object.values(dados)}catch(e){}
+ contas.forEach(c=>{if(!lista.some(u=>u.usuario===c.usuario))lista.push(c)});
+ const achadas=lista.filter(u=>u.nome.toLowerCase().includes(termo)||u.usuario.toLowerCase().includes(termo));
+ statusBusca.textContent=lista.length?(lista.length===1?'1 conta encontrada':lista.length+' contas encontradas'):'Nenhuma conta na nuvem ainda.';
+ $('pessoas').innerHTML=achadas.length?achadas.map(u=>
+  `<li data-usuario="${u.usuario}" style="cursor:pointer;padding:10px 0;line-height:1.4;border-bottom:1px solid #e6e7ee"><b>${u.nome}</b> <span style="color:#5a5e6e">@${u.usuario}</span></li>`).join('')
+  :'<li style="color:#5a5e6e;padding:10px 0">Nenhum perfil encontrado.</li>';
+ [...$('pessoas').children].forEach(li=>{if(li.dataset.usuario)li.onclick=()=>{
+  history.pushState(null,'','/'+li.dataset.usuario);rota()}})}
+$('q').addEventListener('input',buscarUsuarios);
+abas[1].addEventListener('click',buscarUsuarios);
+buscarUsuarios();
 </script>
 </body>
 </html>
