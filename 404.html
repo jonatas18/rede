@@ -629,6 +629,14 @@ entradaStory.onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f)retu
   carregarStories();alert('Story publicado! Fica no ar por 24 horas.')};
  leitor.readAsDataURL(f)};
 carregarStories();setInterval(carregarStories,60000);
+
+// Story em tela cheia responsivo na vertical
+tela.style.cssText='position:fixed;inset:0;z-index:6;background:#000;color:#fff;display:flex;flex-direction:column;height:100dvh;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom);box-sizing:border-box';
+const fundoStory=tela.querySelector('#fundoStory');
+fundoStory.style.cssText='flex:1;min-height:0;margin:0;display:grid;place-items:center;overflow:hidden;background:#000';
+const estiloStory=document.createElement('style');
+estiloStory.textContent='#fundoStory img,#fundoStory video{width:100%;height:100%;object-fit:contain;display:block}@media(orientation:portrait){#fundoStory img,#fundoStory video{object-fit:cover}}';
+document.head.append(estiloStory);
 </script>
 </body>
 </html>
