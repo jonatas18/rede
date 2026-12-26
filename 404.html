@@ -311,6 +311,73 @@ const listarOriginal=listar;
 listar=function(){listarOriginal();if(!$('conversas').children.length)
  $('conversas').innerHTML='<p style="color:#5a5e6e;text-align:center;padding:24px">Nenhuma conversa ainda.</p>'};
 listar();
+
+// Nuvem (Firebase): contas, fotos e vídeos guardados online
+const DB='https://revela-96d9e-default-rtdb.firebaseio.com/revela';
+const nuvem={
+ async get(caminho){try{const r=await fetch(DB+caminho+'.json');return r.ok?await r.json():null}catch(e){return null}},
+ async put(caminho,dados){try{await fetch(DB+caminho+'.json',{method:'PUT',body:JSON.stringify(dados)})}catch(e){}},
+ async post(caminho,dados){try{await fetch(DB+caminho+'.json',{method:'POST',body:JSON.stringify(dados)})}catch(e){}}
+};
+let contasNuvem={};
+async function sincronizarContas(){const c=await nuvem.get('/contas');if(c)contasNuvem=c;renderPessoas();return contasNuvem}
+// Busca na nuvem + aparelho
+renderPessoas=function(){const q=$('q').value.toLowerCase().trim().replace(/^@/,'');
+ const mapa={};[...contas,...Object.values(contasNuvem)].forEach(c=>mapa[c.usuario]={nome:c.nome,usuario:c.usuario});
+ const achadas=Object.values(mapa).filter(u=>u.nome.toLowerCase().includes(q)||u.usuario.toLowerCase().includes(q));
+ $('pessoas').replaceChildren(...(achadas.length?achadas.map(u=>{
+  const li=document.createElement('li');li.style.cssText='cursor:pointer;padding:6px 0;line-height:1.4';
+  li.innerHTML='<b></b> <span style="color:#5a5e6e"></span>';
+  li.querySelector('b').textContent=u.nome;li.querySelector('span').textContent='@'+u.usuario;
+  li.onclick=()=>{history.pushState(null,'','/'+u.usuario);rota()};return li})
+ :[(()=>{const li=document.createElement('li');li.textContent='Nenhum perfil encontrado.';li.style.color='#5a5e6e';return li})()]))};
+$('q').oninput=renderPessoas;abas[1].addEventListener('click',sincronizarContas);
+// Conta criada/entrou: guarda na nuvem; login confere a nuvem
+const formLogin=telaLogin.querySelector('form'),submitLocal=formLogin.onsubmit;
+formLogin.onsubmit=async e=>{const usuario=q('lgUsuario').value.trim().toLowerCase().replace(/^@/,'').replace(/\s+/g,'.');
+ if(!criando&&!contas.some(c=>c.usuario===usuario)){await sincronizarContas();
+  const c=contasNuvem[usuario.replace(/\./g,',')];if(c){contas.push(c);store.set('contas',contas)}}
+ submitLocal(e);const eu=sessao();
+ if(eu)await nuvem.put('/contas/'+eu.usuario.replace(/\./g,','),{nome:eu.nome,usuario:eu.usuario,senha:(contas.find(c=>c.usuario===eu.usuario)||{}).senha||'',foto:pf.foto||'',bio:$('bio').textContent||''});
+ sincronizarContas()};
+// Publicar foto: guarda na nuvem e carrega o feed da nuvem
+function artigoNuvem(post){const a=document.createElement('article');
+ a.style.cssText='display:flex;flex-direction:column;gap:10px;padding:16px 16px 4px';
+ const topo=document.createElement('div');topo.style.cssText='display:flex;gap:10px;align-items:center;cursor:pointer';
+ topo.innerHTML='<span style="width:36px;height:36px;border-radius:18px;background:#2340d9;flex:none"></span><div><div style="font-weight:700;font-size:14px"></div><div style="font-size:12px;color:#5a5e6e"></div></div>';
+ topo.querySelector('div div').textContent=post.nome;topo.querySelectorAll('div div')[1].textContent='@'+post.usuario;
+ topo.onclick=()=>{history.pushState(null,'','/'+post.usuario);rota()};
+ const img=document.createElement('img');img.src=post.foto;img.alt=post.legenda||'Foto';
+ img.style.cssText='width:min(82%,420px);margin:0 auto;aspect-ratio:4/5;object-fit:cover;border-radius:12px;max-height:52dvh';
+ const leg=document.createElement('div');leg.style.cssText='font-size:14px;line-height:1.45';
+ leg.innerHTML='<b></b> ';leg.querySelector('b').textContent='@'+post.usuario;
+ leg.append(document.createTextNode(post.legenda||''));
+ a.append(topo,img,leg);return a}
+async function carregarFeed(){const posts=await nuvem.get('/posts');if(!posts)return;
+ feed.querySelectorAll('article').forEach(a=>a.remove());
+ const vazio=[...feed.querySelectorAll('p')].find(p=>p.textContent.startsWith('Nenhuma publicação'));if(vazio)vazio.remove();
+ Object.values(posts).sort((a,b)=>b.at-a.at).forEach(post=>feed.append(artigoNuvem(post)))}
+const enviarNuvem=$('enviar').onclick;
+$('enviar').onclick=async()=>{const legenda=$('legenda').value,foto=url;enviarNuvem();
+ const eu=sessao();if(eu&&foto){await nuvem.post('/posts',{usuario:eu.usuario,nome:eu.nome,legenda,foto:fotoFinal?foto:foto,at:Date.now()});carregarFeed()}};
+// Vídeo: guarda na nuvem (até ~8 MB) e carrega os reels da nuvem
+$('video').addEventListener('change',e=>{const f=e.target.files[0],eu=sessao();if(!f||!eu)return;
+ if(f.size>8*1024*1024){alert('Vídeo muito grande para a nuvem gratuita (máx. 8 MB).');return}
+ const leitor=new FileReader();leitor.onload=()=>nuvem.post('/videos',{usuario:eu.usuario,nome:eu.nome,video:leitor.result,at:Date.now()});
+ leitor.readAsDataURL(f)});
+async function carregarReels(){const videos=await nuvem.get('/videos');if(!videos)return;
+ const lista=$('lista');lista.replaceChildren(...Object.values(videos).sort((a,b)=>b.at-a.at).map(v=>{
+  const d=document.createElement('div');d.style.cssText='position:relative;height:100%;scroll-snap-align:start;background:#000';
+  const vid=document.createElement('video');vid.src=v.video;vid.loop=vid.muted=vid.playsInline=true;
+  vid.style.cssText='width:100%;height:100%;object-fit:cover';
+  const rot=document.createElement('div');rot.style.cssText='position:absolute;left:16px;bottom:110px;color:#fff;text-shadow:0 1px 4px #000';
+  rot.innerHTML='<b></b>';rot.querySelector('b').textContent=v.nome+' @'+v.usuario;
+  d.append(vid,rot);ver.observe(vid);return d}))}
+// Foto de perfil na nuvem
+const aplicarPerfilNuvem=aplicarPerfil;
+aplicarPerfil=function(){aplicarPerfilNuvem();const eu=sessao();
+ if(eu&&pf.foto)nuvem.put('/contas/'+eu.usuario.replace(/\./g,',')+'/foto',pf.foto)};
+sincronizarContas();carregarFeed();carregarReels();
 </script>
 </body>
 </html>
