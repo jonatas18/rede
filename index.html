@@ -298,7 +298,7 @@ function renderPessoas(){const q=$('q').value.toLowerCase().trim();
   li.innerHTML='<b></b> <span style="color:#5a5e6e"></span>';
   li.querySelector('b').textContent=u.nome;li.querySelector('span').textContent='@'+u.usuario;
   li.onclick=()=>{history.pushState(null,'','/'+u.usuario);rota()};return li})
- :[Object.assign(document.createElement('li'),{textContent:'Nenhum perfil encontrado.',style:'color:#5a5e6e'})]))}
+ :[(()=>{const li=document.createElement('li');li.textContent='Nenhum perfil encontrado.';li.style.color='#5a5e6e';return li})()]))}
 $('q').oninput=renderPessoas;
 abas[1].addEventListener('click',renderPessoas);
 renderPessoas();
