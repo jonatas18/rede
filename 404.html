@@ -278,6 +278,21 @@ seletorFoto.onchange=e=>{const f=e.target.files[0];if(!f)return;
   c.getContext('2d').drawImage(i,(i.naturalWidth-m)/2,(i.naturalHeight-m)/2,m,m,0,0,400,400);
   pf.foto=c.toDataURL('image/jpeg',.85);store.set('perfilCompleto',pf);aplicarPerfil()};
  i.src=URL.createObjectURL(f);e.target.value=''};
+
+// Recarregar o feed: puxar para baixo no topo
+const indicador=document.createElement('div');
+indicador.style.cssText='position:absolute;top:8px;left:50%;transform:translate(-50%,-60px);z-index:4;background:#fff;border:1px solid #e6e7ee;border-radius:22px;padding:8px 16px;font:600 13px Figtree,sans-serif;color:#2340d9;box-shadow:0 4px 16px #14161f22;transition:transform .25s ease;pointer-events:none';
+indicador.textContent='Puxe para atualizar';
+feed.parentElement.style.position='relative';feed.parentElement.append(indicador);
+let inicioY=null,puxando=false;
+feed.addEventListener('touchstart',e=>{inicioY=feed.scrollTop<=0?e.touches[0].clientY:null;puxando=false},{passive:true});
+feed.addEventListener('touchmove',e=>{if(inicioY===null)return;const d=e.touches[0].clientY-inicioY;
+ if(d>10){puxando=true;indicador.style.transform=`translate(-50%,${Math.min(d*.5,56)-8}px)`;
+  indicador.textContent=d>90?'Solte para atualizar':'Puxe para atualizar'}},{passive:true});
+feed.addEventListener('touchend',e=>{if(inicioY===null)return;const d=e.changedTouches[0].clientY-inicioY;
+ inicioY=null;indicador.style.transform='translate(-50%,-60px)';
+ if(puxando&&d>90){indicador.textContent='Atualizando…';indicador.style.transform='translate(-50%,8px)';
+  setTimeout(()=>location.reload(),350)}puxando=false},{passive:true});
 </script>
 </body>
 </html>
