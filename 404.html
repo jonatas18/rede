@@ -397,6 +397,19 @@ entradaFoto.onchange=e=>{const f=e.target.files[0];if(!f)return;
 (async()=>{for(const c of contas){if(!contasNuvem[c.usuario.replace(/\./g,',')])
  await nuvem.put('/contas/'+c.usuario.replace(/\./g,','),{nome:c.nome,usuario:c.usuario,senha:c.senha||'',foto:pf.foto||'',bio:$('bio').textContent||''})}
  sincronizarContas()})();
+
+// Busca: diagnóstico visível e atualização forçada
+const statusBusca=document.createElement('p');
+statusBusca.style.cssText='color:#5a5e6e;font-size:13px;margin:8px 0';
+$('pessoas').before(statusBusca);
+const renderBuscaFinal=renderPessoas;
+renderPessoas=function(){renderBuscaFinal();
+ const total=new Set([...contas.map(c=>c.usuario),...Object.values(contasNuvem).map(c=>c.usuario)]).size;
+ statusBusca.textContent=total?total+(total===1?' conta encontrada':' contas encontradas'):'Nenhuma conta na nuvem ainda.'};
+$('q').addEventListener('input',renderPessoas);
+abas[1].addEventListener('click',async()=>{await sincronizarContas();renderPessoas()});
+setInterval(()=>{if(!$('buscar').hidden)sincronizarContas()},5000);
+sincronizarContas();
 </script>
 </body>
 </html>
