@@ -574,6 +574,61 @@ mostrarConta=function(u){mostrarContaReal(u);
   linha.style.cssText='display:flex;justify-content:center;gap:24px;margin:14px 0';
   linha.innerHTML=`<span><b>${posts}</b> publicações</span><span><b>${seg}</b> seguidores</span><span><b>${seguindoN}</b> seguindo</span>`;
   telaConta.querySelector('p').after(linha)})};
+
+// Stories de verdade no topo, igual Instagram
+const entradaStory=document.createElement('input');
+entradaStory.type='file';entradaStory.accept='image/*,video/*';entradaStory.hidden=true;
+document.body.append(entradaStory);
+const navStories=document.querySelector('nav[aria-label="Stories"]');
+async function carregarStories(){const eu=sessao();
+ const dados=await nuvem.get('/stories');const agora=Date.now();
+ const lista=dados?Object.values(dados).filter(x=>agora-x.at<864e5).sort((a,b)=>b.at-a.at):[];
+ const porUsuario={};lista.forEach(x=>{(porUsuario[x.usuario]=porUsuario[x.usuario]||[]).push(x)});
+ navStories.innerHTML='';
+ const meu=document.createElement('button');
+ meu.style.cssText='border:0;background:none;color:#14161f;display:grid;justify-items:center;gap:4px;font:500 12px Figtree,sans-serif;min-width:64px';
+ const minhaFoto=pf.foto?`center/cover url("${pf.foto}")`:'#2340d9';
+ meu.innerHTML=`<span style="position:relative;width:62px;height:62px;border-radius:50%;padding:3px;background:${eu&&porUsuario[eu.usuario]?'linear-gradient(45deg,#f9ce34,#ee2a7b,#6228d7)':'#d9dbe3'}">
+ <span style="display:block;width:100%;height:100%;border-radius:50%;border:2px solid #fff;box-sizing:border-box;background:${minhaFoto}"></span>
+ <span style="position:absolute;right:0;bottom:0;width:20px;height:20px;border-radius:50%;background:#2340d9;color:#fff;display:grid;place-items:center;font-size:15px;border:2px solid #fff">+</span></span>Seu story`;
+ meu.onclick=()=>{if(eu&&porUsuario[eu.usuario])abrirStory(porUsuario[eu.usuario],eu.nome);else entradaStory.click()};
+ navStories.append(meu);
+ Object.entries(porUsuario).forEach(([usuario,itens])=>{if(eu&&usuario===eu.usuario)return;
+  const b=document.createElement('button');
+  b.style.cssText=meu.style.cssText;
+  const foto=contasNuvem[usuario.replace(/\./g,',')]?.foto;
+  b.innerHTML=`<span style="width:62px;height:62px;border-radius:50%;padding:3px;background:linear-gradient(45deg,#f9ce34,#ee2a7b,#6228d7)">
+  <span style="display:block;width:100%;height:100%;border-radius:50%;border:2px solid #fff;box-sizing:border-box;background:${foto?`center/cover url("${foto}")`:'#2340d9'}"></span></span>${itens[0].nome.split(' ')[0]}`;
+  b.onclick=()=>abrirStory(itens,itens[0].nome);navStories.append(b)})}
+function abrirStory(itens,nome){let i=0;
+ const fundo=tela.querySelector('#fundoStory');
+ tela.hidden=false;
+ const mostrar=()=>{tela.querySelector('#quemStory').textContent=nome;
+  const item=itens[i];
+  fundo.innerHTML=item.video?`<video src="${item.video}" autoplay playsinline style="width:100%;height:100%;object-fit:contain"></video>`
+   :`<img src="${item.foto}" alt="Story de ${nome}" style="width:100%;height:100%;object-fit:contain">`;
+  const barra=tela.querySelector('#barraStory');
+  barra.style.transition='none';barra.style.width='0';
+  requestAnimationFrame(()=>{barra.style.transition='width 5s linear';barra.style.width='100%'});
+  clearTimeout(timer);timer=setTimeout(()=>{i++;i<itens.length?mostrar():tela.hidden=true},5000)};
+ mostrar();
+ fundo.onclick=e=>{if(e.clientX<innerWidth/2)i=Math.max(0,i-1);else i++;
+  i<itens.length?mostrar():tela.hidden=true}}
+entradaStory.onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
+ const eu=sessao();if(!eu){alert('Entre na sua conta para publicar story.');return}
+ const leitor=new FileReader();
+ leitor.onload=async()=>{let dados=leitor.result;
+  if(f.type.startsWith('image/')){const img=new Image();
+   await new Promise(r=>{img.onload=r;img.src=dados});
+   const c=document.createElement('canvas'),m=Math.min(1,1080/Math.max(img.naturalWidth,img.naturalHeight));
+   c.width=img.naturalWidth*m;c.height=img.naturalHeight*m;
+   c.getContext('2d').drawImage(img,0,0,c.width,c.height);dados=c.toDataURL('image/jpeg',.82)}
+  if(dados.length>8e6){alert('Arquivo muito grande para o story (máx. ~8 MB).');return}
+  await nuvem.post('/stories',{usuario:eu.usuario,nome:eu.nome,
+   [f.type.startsWith('video/')?'video':'foto']:dados,at:Date.now()});
+  carregarStories();alert('Story publicado! Fica no ar por 24 horas.')};
+ leitor.readAsDataURL(f)};
+carregarStories();setInterval(carregarStories,60000);
 </script>
 </body>
 </html>
