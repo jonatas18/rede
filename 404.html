@@ -544,6 +544,36 @@ async function buscarUsuarios(){const termo=$('q').value.toLowerCase().trim().re
 $('q').addEventListener('input',buscarUsuarios);
 abas[1].addEventListener('click',buscarUsuarios);
 buscarUsuarios();
+
+// Seguidores, contagens e notificações de verdade
+async function contarSeguidores(u){const d=await nuvem.get('/seguidores/'+u.replace(/\./g,','));
+ return d?Object.keys(d).length:0}
+async function contarSeguindo(u){const d=await nuvem.get('/seguindo/'+u.replace(/\./g,','));
+ return d?Object.keys(d).length:0}
+async function contarPosts(u){const d=await nuvem.get('/posts');
+ return d?Object.values(d).filter(x=>x.usuario===u).length:0}
+async function atualizarContadoresPerfil(){const eu=sessao();if(!eu)return;
+ const [posts,seg,seguindoN]=await Promise.all([contarPosts(eu.usuario),contarSeguidores(eu.usuario),contarSeguindo(eu.usuario)]);
+ const nums=perfilEl.querySelectorAll('b');
+ if(nums[0])nums[0].textContent=posts;if(nums[1])nums[1].textContent=seg;if(nums[2])nums[2].textContent=seguindoN}
+abas[4].addEventListener('click',atualizarContadoresPerfil);atualizarContadoresPerfil();
+// Seguir grava na nuvem e notifica
+document.addEventListener('click',async e=>{if(e.target.id!=='seguirConta')return;
+ const eu=sessao(),alvo=location.pathname.slice(1).toLowerCase();if(!eu||!alvo)return;
+ const a=alvo.replace(/\./g,','),b=eu.usuario.replace(/\./g,',');
+ if(seguindo[alvo]){await nuvem.put('/seguidores/'+a+'/'+b,true);
+  await nuvem.put('/seguindo/'+b+'/'+a,true);
+  nuvem.post('/notificacoes/'+a,{texto:eu.nome+' (@'+eu.usuario+') começou a seguir você.',at:Date.now(),lida:false})}
+ else{await nuvem.put('/seguidores/'+a+'/'+b,null);await nuvem.put('/seguindo/'+b+'/'+a,null)}
+ atualizarContadoresPerfil()});
+// Contadores na página da conta
+const mostrarContaReal=mostrarConta;
+mostrarConta=function(u){mostrarContaReal(u);
+ Promise.all([contarPosts(u),contarSeguidores(u),contarSeguindo(u)]).then(([posts,seg,seguindoN])=>{
+  const linha=document.createElement('p');
+  linha.style.cssText='display:flex;justify-content:center;gap:24px;margin:14px 0';
+  linha.innerHTML=`<span><b>${posts}</b> publicações</span><span><b>${seg}</b> seguidores</span><span><b>${seguindoN}</b> seguindo</span>`;
+  telaConta.querySelector('p').after(linha)})};
 </script>
 </body>
 </html>
