@@ -261,6 +261,50 @@ function fotoFinal(){if(!fotoImg)return url;const W=1080,H=1350,c=document.creat
 const enviarOriginal=$('enviar').onclick;
 $('enviar').onclick=()=>{if(fotoImg)url=fotoFinal();enviarOriginal();fotoImg=null;editor.hidden=true};
 
+
+// Perfil completo e personalizável (restaurado)
+const perfilEl=$('perfil'),avatarEl=perfilEl.querySelector('div'),usuarioEl=perfilEl.querySelector('div[style*="color:#5a5e6e"]');
+let pf=store.get('perfilCompleto',{});
+function aplicarPerfil(){
+ if(pf.foto)avatarEl.style.background=`center/cover url("${pf.foto}")`;
+ else if(pf.cor)avatarEl.style.background=`linear-gradient(160deg,${pf.cor},#14161f)`;
+ if(pf.usuario)usuarioEl.textContent='@'+pf.usuario;
+ document.querySelector('header h1').style.color=pf.cor||'#2340d9'}
+aplicarPerfil();
+// URL de cada conta: /usuario
+const urlConta=u=>location.origin+'/'+u;
+const telaConta=document.createElement('section');
+telaConta.hidden=true;telaConta.style.cssText='flex:1;min-height:0;overflow-y:auto;padding:16px;text-align:center';
+document.querySelector('nav[aria-label="Principal"]').before(telaConta);
+let seguindo=store.get('seguindo',{});
+function mostrarConta(usuario){
+ const eu=sessao(),minha=eu&&eu.usuario===usuario;
+ const c=minha?{nome:eu.nome,usuario,foto:pf.foto,bio:$('bio').textContent}:(contasNuvem[usuario.replace(/\./g,',')]||contas.find(x=>x.usuario===usuario));
+ if(!c){telaConta.innerHTML='<p style="color:#5a5e6e">Conta não encontrada.</p>';telaConta.hidden=false;telas.forEach(t=>t.hidden=true);$('msgs').hidden=true;return}
+ telaConta.innerHTML=`
+ <button id="voltarConta" aria-label="Voltar" style="float:left;min-height:44px;min-width:44px;border:1px solid #d9dbe3;border-radius:12px;background:#fff;color:#14161f">‹</button>
+ <div style="clear:both;width:96px;height:96px;border-radius:50%;margin:0 auto;background:${c.foto?`center/cover url("${c.foto}")`:'#2340d9'}"></div>
+ <h2 style="margin:10px 0 2px">${c.nome}</h2><div style="color:#5a5e6e">@${usuario}</div>
+ <p>${c.bio||''}</p>
+ <p style="color:#2340d9;font-weight:600;font-size:13px;overflow-wrap:anywhere">${urlConta(usuario)}</p>
+ ${minha?'<button id="copiarUrl" style="min-height:44px;width:100%;margin-top:14px;border:0;border-radius:12px;background:#2340d9;color:#fff;font:700 14px Figtree,sans-serif">Copiar link do meu perfil</button>'
+ :`<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px">
+ <button id="seguirConta" style="min-height:44px;border:0;border-radius:12px;background:${seguindo[usuario]?'#eef0f6':'#2340d9'};color:${seguindo[usuario]?'#14161f':'#fff'};font:700 14px Figtree,sans-serif">${seguindo[usuario]?'Seguindo':'Seguir'}</button>
+ <button id="copiarUrl" style="min-height:44px;border:1px solid #d9dbe3;border-radius:12px;background:#fff;color:#14161f;font:600 14px Figtree,sans-serif">Copiar link</button></div>`}`;
+ telas.forEach(t=>t.hidden=true);$('msgs').hidden=true;telaConta.hidden=false;
+ telaConta.querySelector('#voltarConta').onclick=()=>{history.pushState(null,'','/');rota()};
+ const copiar=telaConta.querySelector('#copiarUrl');
+ copiar.onclick=()=>navigator.clipboard&&navigator.clipboard.writeText(urlConta(usuario)).then(()=>copiar.textContent='Link copiado!');
+ const seguir=telaConta.querySelector('#seguirConta');
+ if(seguir)seguir.onclick=()=>{seguindo[usuario]=!seguindo[usuario];store.set('seguindo',seguindo);mostrarConta(usuario)}}
+function rota(){const m=location.pathname.match(/^\/@?([a-z0-9._]+)\/?$/i);
+ if(m&&m[1]!=='index.html')mostrarConta(m[1].toLowerCase());else{telaConta.hidden=true;ir(0)}}
+addEventListener('hashchange',rota);window.rotaConta=rota;addEventListener('popstate',rota);
+$('partilhar').onclick=()=>{const eu=sessao(),u=(pf.usuario||(eu&&eu.usuario)||'seuusuario');
+ const ok=()=>$('copiado').textContent='Link copiado: '+urlConta(u),erro=()=>$('copiado').textContent=urlConta(u);
+ navigator.clipboard?navigator.clipboard.writeText(urlConta(u)).then(ok,erro):erro()};
+rota();
+
 // Foto de perfil: tocar no avatar para trocar
 avatarEl.style.cursor='pointer';avatarEl.title='Trocar foto do perfil';
 avatarEl.setAttribute('role','button');avatarEl.setAttribute('aria-label','Trocar foto do perfil');
