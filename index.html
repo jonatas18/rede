@@ -241,6 +241,64 @@ function fotoFinal(){if(!fotoImg)return url;const W=1080,H=1350,c=document.creat
  ctx.drawImage(fotoImg,(W-w)/2+dx*k,(H-h)/2+dy*k,w,h);return c.toDataURL('image/jpeg',.9)}
 const enviarOriginal=$('enviar').onclick;
 $('enviar').onclick=()=>{if(fotoImg)url=fotoFinal();enviarOriginal();fotoImg=null;editor.hidden=true};
+
+// Perfil completo e personalizável
+const perfilEl=$('perfil'),avatarEl=perfilEl.querySelector('div'),usuarioEl=perfilEl.querySelector('div[style*="color:#5a5e6e"]');
+const extras=document.createElement('div');extras.style.cssText='display:grid;gap:6px;margin-top:6px';
+extras.innerHTML=`<div id="pfCategoria" style="color:#5a5e6e;font-size:13px"></div>
+<a id="pfLink" target="_blank" rel="noopener" style="color:#2340d9;font-weight:600;font-size:14px;text-decoration:none"></a>
+<div id="pfCidade" style="color:#5a5e6e;font-size:13px"></div>
+<div id="pfPrivado" hidden style="font-size:13px;font-weight:600">Conta privada</div>`;
+$('bio').after(extras);
+const formExtra=document.createElement('div');formExtra.style.cssText='display:grid;gap:8px';
+const campo=(id,ph)=>`<input id="${id}" placeholder="${ph}" aria-label="${ph}" style="min-height:44px;border:1px solid #d9dbe3;border-radius:12px;padding:0 12px">`;
+formExtra.innerHTML=`
+<label style="min-height:44px;border:1px solid #d9dbe3;border-radius:12px;display:flex;align-items:center;justify-content:center;font:600 13px Figtree,sans-serif;cursor:pointer">Trocar foto do perfil
+<input id="pfFoto" type="file" accept="image/*" style="position:absolute;opacity:0;width:1px;height:1px"></label>
+${campo('pfInUsuario','Usuário (@)')}
+${campo('pfInCategoria','Categoria (ex.: Fotografia)')}
+${campo('pfInLink','Link (ex.: seu site)')}
+${campo('pfInCidade','Cidade')}
+<label style="display:flex;align-items:center;gap:10px;font-size:14px;min-height:44px">
+<input id="pfInPrivado" type="checkbox" style="width:20px;height:20px"> Conta privada</label>
+<div style="display:flex;align-items:center;gap:10px;font-size:14px">Cor do perfil
+${['#2340d9','#b8406a','#1f5f7a','#4f7d46','#7a4f2f','#4a3a9c'].map(c=>`<button type="button" class="pfCor" data-cor="${c}" aria-label="Cor ${c}" style="width:36px;height:36px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #d9dbe3;background:${c}"></button>`).join('')}
+</div>`;
+$('form').insertBefore(formExtra,$('salvar'));
+let pf=store.get('perfilCompleto',{});
+function aplicarPerfil(){
+ if(pf.foto)avatarEl.style.background=`center/cover url("${pf.foto}")`;
+ else if(pf.cor)avatarEl.style.background=`linear-gradient(160deg,${pf.cor},#14161f)`;
+ if(pf.usuario)usuarioEl.textContent='@'+pf.usuario;
+ extras.querySelector('#pfCategoria').textContent=pf.categoria||'';
+ const link=extras.querySelector('#pfLink');
+ link.textContent=pf.link?pf.link.replace(/^https?:\/\//,''):'';link.href=pf.link?(pf.link.startsWith('http')?pf.link:'https://'+pf.link):'#';link.hidden=!pf.link;
+ extras.querySelector('#pfCidade').textContent=pf.cidade||'';
+ extras.querySelector('#pfPrivado').hidden=!pf.privado;
+ document.querySelector('header h1').style.color=pf.cor||'#2340d9';
+}
+const editarOriginal=$('editar').onclick;
+$('editar').onclick=()=>{editarOriginal();
+ formExtra.querySelector('#pfInUsuario').value=pf.usuario||usuarioEl.textContent.replace('@','');
+ formExtra.querySelector('#pfInCategoria').value=pf.categoria||'';
+ formExtra.querySelector('#pfInLink').value=pf.link||'';
+ formExtra.querySelector('#pfInCidade').value=pf.cidade||'';
+ formExtra.querySelector('#pfInPrivado').checked=!!pf.privado};
+formExtra.querySelector('#pfFoto').onchange=e=>{const f=e.target.files[0];if(!f)return;
+ const i=new Image();i.onload=()=>{const c=document.createElement('canvas');c.width=c.height=400;
+  const m=Math.min(i.naturalWidth,i.naturalHeight);
+  c.getContext('2d').drawImage(i,(i.naturalWidth-m)/2,(i.naturalHeight-m)/2,m,m,0,0,400,400);
+  pf.foto=c.toDataURL('image/jpeg',.85);aplicarPerfil()};i.src=URL.createObjectURL(f)};
+formExtra.querySelectorAll('.pfCor').forEach(b=>b.onclick=()=>{pf.cor=b.dataset.cor;delete pf.foto;aplicarPerfil()});
+const salvarPf=$('salvar').onclick;
+$('salvar').onclick=()=>{salvarPf();
+ pf.usuario=formExtra.querySelector('#pfInUsuario').value.trim().toLowerCase().replace(/^@/,'').replace(/\s+/g,'.')||pf.usuario;
+ pf.categoria=formExtra.querySelector('#pfInCategoria').value.trim();
+ pf.link=formExtra.querySelector('#pfInLink').value.trim();
+ pf.cidade=formExtra.querySelector('#pfInCidade').value.trim();
+ pf.privado=formExtra.querySelector('#pfInPrivado').checked;
+ store.set('perfilCompleto',pf);aplicarPerfil()};
+aplicarPerfil();
 </script>
 </body>
 </html>
