@@ -209,7 +209,7 @@ q('lgAlternar').onclick=()=>{criando=!criando;q('lgNome').hidden=!criando;
 function aplicarSessao(){const c=sessao();telaLogin.hidden=!!c;if(!c)return;
  $('nome').textContent=c.nome;
  document.querySelector('#perfil div[style*="color:#5a5e6e"]').textContent='@'+c.usuario;
- store.set('perfil',{nome:c.nome,bio:$('bio').textContent})}
+ store.set('perfil',{nome:c.nome,bio:$('bio').textContent});if(window.rotaConta)rotaConta()}
 telaLogin.querySelector('form').onsubmit=e=>{e.preventDefault();
  const usuario=q('lgUsuario').value.trim().toLowerCase().replace(/^@/,'').replace(/\s+/g,'.'),senha=q('lgSenha').value;
  const erro=t=>q('lgErro').textContent=t;
