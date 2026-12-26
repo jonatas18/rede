@@ -665,6 +665,27 @@ estiloPerfil.textContent=`
 @media(max-width:380px){#perfil{padding:12px 10px 20px}}
 `;
 document.head.append(estiloPerfil);
+
+// Feed só de quem você segue (+ as suas) e atualização automática
+const carregarFeedOriginal=carregarFeed;
+carregarFeed=async function(){const eu=sessao();
+ const [posts,seguindoNuvem]=await Promise.all([nuvem.get('/posts'),
+  eu?nuvem.get('/seguindo/'+eu.usuario.replace(/\./g,',')):null]);
+ feed.querySelectorAll('article').forEach(a=>a.remove());
+ let aviso=feed.querySelector('#avisoFeed');
+ const visiveis=posts?Object.values(posts).filter(post=>eu&&(post.usuario===eu.usuario||
+  (seguindoNuvem&&seguindoNuvem[post.usuario.replace(/\./g,',')])||seguindo[post.usuario]))
+  .sort((a,b)=>b.at-a.at):[];
+ if(!visiveis.length){if(!aviso){aviso=document.createElement('p');aviso.id='avisoFeed';
+   aviso.style.cssText='color:#5a5e6e;text-align:center;padding:24px';
+   aviso.textContent='Nenhuma publicação de quem você segue ainda. Siga pessoas na aba Buscar.';
+   feed.append(aviso)}}
+ else{if(aviso)aviso.remove();visiveis.forEach(post=>feed.append(artigoNuvem(post)))}
+ carregarStories();carregarNotifs();mostrarContadores()};
+carregarFeed();
+setInterval(()=>{if(!document.hidden)carregarFeed()},20000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)carregarFeed()});
+abas[0].addEventListener('click',carregarFeed);
 </script>
 </body>
 </html>
