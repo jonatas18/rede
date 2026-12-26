@@ -12,7 +12,23 @@
 #publicar #legenda{margin-top:0!important}
 #publicar #enviar{margin-top:0!important;min-height:52px!important;font:700 15px Figtree,sans-serif!important;border:0!important}
 @media (max-height:700px){#publicar{gap:8px;padding:12px 16px}#publicar h2{font-size:17px}#publicar #quadro{width:min(100%,calc((100dvh - 320px)*0.8))!important}}
-@media (orientation:landscape) and (max-height:500px){#publicar #quadro{width:min(60%,calc((100dvh - 200px)*0.8))!important}}</style>
+@media (orientation:landscape) and (max-height:500px){#publicar #quadro{width:min(60%,calc((100dvh - 200px)*0.8))!important}}/* Responsivo geral */
+img,video{max-width:100%}
+@media (max-width:480px){header{padding:10px 12px 6px!important}header h1{font-size:24px!important}
+main article{padding:12px 12px 4px!important}nav[aria-label="Stories"]{padding:4px 12px 10px!important;gap:10px!important}
+#buscar,#perfil,#msgs{padding-left:12px!important;padding-right:12px!important}
+nav[aria-label="Principal"]{left:8px!important;right:8px!important}}
+@media (max-width:340px){nav[aria-label="Stories"] button>span{width:50px!important;height:50px!important}
+#grade{gap:2px!important}header h1{font-size:21px!important}}
+@media (min-width:481px) and (max-width:699px){main article,#publicar>*,#msgs>*{max-width:480px;margin-left:auto!important;margin-right:auto!important;width:100%;box-sizing:border-box}}
+@media (orientation:landscape) and (max-height:500px){
+header{padding:4px 16px 0!important}header h1{font-size:20px!important}
+nav[aria-label="Stories"] button>span{width:44px!important;height:44px!important}
+nav[aria-label="Stories"]{padding:2px 16px 6px!important}
+main [role="img"]{max-height:80dvh!important}
+#perfil>*{max-width:560px!important}}
+@media (min-width:1000px){body>div{max-width:760px!important}main article{max-width:560px!important}
+nav[aria-label="Principal"]{left:140px!important;right:140px!important}}</style>
 </head>
 <body>
 <div style="width:100%;max-width:600px;margin:0 auto;height:100vh;height:100dvh;display:flex;flex-direction:column;background:#fff;color:#14161f;font-family:Figtree,sans-serif">
