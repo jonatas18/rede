@@ -410,6 +410,44 @@ $('q').addEventListener('input',renderPessoas);
 abas[1].addEventListener('click',async()=>{await sincronizarContas();renderPessoas()});
 setInterval(()=>{if(!$('buscar').hidden)sincronizarContas()},5000);
 sincronizarContas();
+
+// Aba de notificações
+const sino=document.createElement('button');sino.setAttribute('aria-label','Notificações');
+sino.style.cssText='min-height:44px;min-width:44px;border:0;background:none;color:#14161f;display:grid;place-items:center;position:relative';
+sino.innerHTML=`<svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 10-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 01-3.4 0"/></svg>
+<span id="badgeNotif" hidden style="position:absolute;top:4px;right:4px;background:#c62828;color:#fff;border-radius:10px;font:700 11px Figtree,sans-serif;padding:1px 6px"></span>`;
+$('abrirMsg').before(sino);
+const telaNotif=document.createElement('section');telaNotif.hidden=true;
+telaNotif.style.cssText='flex:1;min-height:0;overflow-y:auto;padding:16px';
+telaNotif.innerHTML='<h2 style="margin:0 0 12px;font-size:20px">Notificações</h2><div id="listaNotif" style="display:grid;gap:8px"></div>';
+document.querySelector('nav[aria-label="Principal"]').before(telaNotif);
+let notifs=[];
+async function carregarNotifs(){const eu=sessao();if(!eu)return;
+ const dados=await nuvem.get('/notificacoes/'+eu.usuario.replace(/\./g,','));
+ notifs=dados?Object.values(dados).sort((a,b)=>b.at-a.at):[];
+ const badge=sino.querySelector('#badgeNotif'),novas=notifs.filter(n=>!n.lida).length;
+ badge.hidden=!novas;badge.textContent=novas;
+ telaNotif.querySelector('#listaNotif').replaceChildren(...(notifs.length?notifs.map(n=>{
+  const d=document.createElement('div');
+  d.style.cssText='padding:12px 14px;border:1px solid #e6e7ee;border-radius:14px;background:'+(n.lida?'#fff':'#eef2ff');
+  d.innerHTML='<div></div><small style="color:#5a5e6e"></small>';
+  d.querySelector('div').textContent=n.texto;
+  d.querySelector('small').textContent=new Date(n.at).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
+  return d}):[Object.assign(document.createElement('p'),{textContent:'Nenhuma notificação ainda.'})]))}
+sino.onclick=async()=>{telas.forEach(t=>t.hidden=true);$('msgs').hidden=true;telaConta.hidden=true;
+ telaNotif.hidden=false;await carregarNotifs();
+ const eu=sessao();if(eu&&notifs.some(n=>!n.lida)){
+  const dados=await nuvem.get('/notificacoes/'+eu.usuario.replace(/\./g,','));
+  if(dados){Object.values(dados).forEach(n=>n.lida=true);
+   await nuvem.put('/notificacoes/'+eu.usuario.replace(/\./g,','),dados);carregarNotifs()}}};
+abas.forEach(b=>b.addEventListener('click',()=>telaNotif.hidden=true));
+$('abrirMsg').addEventListener('click',()=>telaNotif.hidden=true);
+// Notificar ao seguir alguém e ao publicar
+document.addEventListener('click',e=>{if(e.target.id!=='seguirConta')return;
+ const eu=sessao(),alvo=location.pathname.slice(1);
+ if(eu&&alvo&&seguindo[alvo])nuvem.post('/notificacoes/'+alvo.replace(/\./g,','),
+  {texto:eu.nome+' (@'+eu.usuario+') começou a seguir você.',at:Date.now(),lida:false})});
+carregarNotifs();setInterval(carregarNotifs,30000);
 </script>
 </body>
 </html>
