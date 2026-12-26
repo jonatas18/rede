@@ -448,6 +448,41 @@ document.addEventListener('click',e=>{if(e.target.id!=='seguirConta')return;
  if(eu&&alvo&&seguindo[alvo])nuvem.post('/notificacoes/'+alvo.replace(/\./g,','),
   {texto:eu.nome+' (@'+eu.usuario+') começou a seguir você.',at:Date.now(),lida:false})});
 carregarNotifs();setInterval(carregarNotifs,30000);
+
+// Mensagens de verdade, pela nuvem
+const chavePar=(a,b)=>[a,b].sort().join('__').replace(/\./g,',');
+let conversaAtual=null;
+listar=function(){const eu=sessao(),q=$('achar').value.toLowerCase().trim();
+ const pessoas=Object.values(contasNuvem).filter(c=>!eu||c.usuario!==eu.usuario)
+  .filter(c=>c.nome.toLowerCase().includes(q)||c.usuario.toLowerCase().includes(q));
+ $('conversas').replaceChildren(...(pessoas.length?pessoas.map(c=>{
+  const x=document.createElement('button');
+  x.style.cssText='display:flex;gap:12px;align-items:center;text-align:left;padding:10px;border:1px solid #d9dbe3;border-radius:14px;background:#fff;color:#14161f;width:100%';
+  x.innerHTML=`<span style="width:48px;height:48px;border-radius:50%;flex:none;background:${c.foto?`center/cover url("${c.foto}")`:'#2340d9'}"></span>
+  <span style="flex:1;min-width:0"><b></b><span style="display:block;color:#5a5e6e"></span></span>`;
+  x.querySelector('b').textContent=c.nome;x.querySelectorAll('span span')[0].textContent='@'+c.usuario;
+  x.onclick=()=>abrirConversa(c);return x})
+ :[Object.assign(document.createElement('p'),{textContent:'Nenhuma outra conta ainda. Quando alguém criar conta, aparece aqui para conversar.'})]))};
+async function abrirConversa(c){conversaAtual=c;quem=c.nome;
+ $('com').textContent=c.nome;$('status').textContent='@'+c.usuario;
+ $('avatar').style.background=c.foto?`center/cover url("${c.foto}")`:'#2340d9';
+ document.body.classList.add('chat');$('conversas').hidden=$('achar').hidden=true;$('chat').hidden=false;
+ await carregarMensagens()}
+async function carregarMensagens(){const eu=sessao();if(!eu||!conversaAtual)return;
+ const dadosNuvem=await nuvem.get('/mensagens/'+chavePar(eu.usuario,conversaAtual.usuario));
+ const lista=dadosNuvem?Object.values(dadosNuvem).sort((a,b)=>a.at-b.at):[];
+ dados[quem]=lista.map(m=>[m.texto,m.de===eu.usuario?1:0,
+  new Date(m.at).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}),m.foto||'']);
+ desenhar()}
+postar=async function(t,img){const eu=sessao();if(!eu||!conversaAtual)return;
+ await nuvem.post('/mensagens/'+chavePar(eu.usuario,conversaAtual.usuario),
+  {de:eu.usuario,texto:t||'',foto:img||'',at:Date.now()});
+ await carregarMensagens();
+ nuvem.post('/notificacoes/'+conversaAtual.usuario.replace(/\./g,','),
+  {texto:eu.nome+' (@'+eu.usuario+') enviou uma mensagem para você.',at:Date.now(),lida:false})};
+$('achar').oninput=listar;
+$('abrirMsg').addEventListener('click',async()=>{await sincronizarContas();listar()});
+setInterval(()=>{if(!$('chat').hidden)carregarMensagens()},5000);
 </script>
 </body>
 </html>
