@@ -212,140 +212,36 @@ aplicarSessao();
 // Ajuste da foto antes de publicar: tamanho padronizado 4:5, arrastar e zoom
 const editor=document.createElement('div');editor.hidden=true;
 editor.style.cssText='margin-top:12px;display:grid;gap:10px';
-editor.innerHTML=`<div id="quadro" style="position:relative;width:100%;aspect-ratio:4/5;overflow:hidden;border-radius:12px;background:#eef0f6;touch-action:none;cursor:grab">
-<img id="ajustavel" alt="Ajuste da foto" draggable="false" style="position:absolute;left:50%;top:50%;max-width:none;user-select:none;-webkit-user-drag:none"></div>
+editor.innerHTML=`<div id="quadro" style="position:relative;width:100%;aspect-ratio:4/5;overflow:hidden;border-radius:12px;background-color:#eef0f6;background-repeat:no-repeat;touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none"></div>
 <label style="display:flex;align-items:center;gap:10px;font-size:13px;color:#5a5e6e">Zoom
 <input id="zoomFoto" type="range" min="1" max="3" step="0.01" value="1" aria-label="Zoom da foto" style="flex:1"></label>
 <p style="margin:0;font-size:13px;color:#5a5e6e">Arraste a foto para enquadrar. Todas as publicações saem no mesmo tamanho (4:5).</p>`;
 $('previa').after(editor);
-let fotoImg=null,escalaBase=1,zoom=1,dx=0,dy=0,arrastando=null;
-const quadro=editor.querySelector('#quadro'),ajustavel=editor.querySelector('#ajustavel'),zoomFoto=editor.querySelector('#zoomFoto');
-function desenharAjuste(){if(!fotoImg)return;const q=quadro.getBoundingClientRect();
- escalaBase=Math.max(q.width/fotoImg.naturalWidth,q.height/fotoImg.naturalHeight);
- const w=fotoImg.naturalWidth*escalaBase*zoom,h=fotoImg.naturalHeight*escalaBase*zoom;
+let fotoImg=null,zoom=1,dx=0,dy=0,arrastando=null;
+const quadro=editor.querySelector('#quadro'),zoomFoto=editor.querySelector('#zoomFoto');
+function medidas(){const q=quadro.getBoundingClientRect();
+ const base=Math.max(q.width/fotoImg.naturalWidth,q.height/fotoImg.naturalHeight);
+ return{q,w:fotoImg.naturalWidth*base*zoom,h:fotoImg.naturalHeight*base*zoom}}
+function desenharAjuste(){if(!fotoImg)return;const{q,w,h}=medidas();
  dx=Math.max(-(w-q.width)/2,Math.min((w-q.width)/2,dx));
  dy=Math.max(-(h-q.height)/2,Math.min((h-q.height)/2,dy));
- ajustavel.style.width=w+'px';ajustavel.style.height=h+'px';
- ajustavel.style.transform=`translate(calc(-50% + ${dx}px),calc(-50% + ${dy}px))`}
+ quadro.style.backgroundSize=w+'px '+h+'px';
+ quadro.style.backgroundPosition=`calc(50% + ${dx}px) calc(50% + ${dy}px)`}
 $('foto').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;
  const i=new Image();i.onload=()=>{fotoImg=i;zoom=1;dx=dy=0;zoomFoto.value=1;
-  ajustavel.src=i.src;editor.hidden=false;$('previa').hidden=true;desenharAjuste()};
+  quadro.style.backgroundImage=`url("${i.src}")`;editor.hidden=false;$('previa').hidden=true;
+  requestAnimationFrame(desenharAjuste)};
  i.src=URL.createObjectURL(f)});
 zoomFoto.oninput=()=>{zoom=+zoomFoto.value;desenharAjuste()};
 quadro.addEventListener('pointerdown',e=>{arrastando={x:e.clientX-dx,y:e.clientY-dy};quadro.setPointerCapture(e.pointerId);quadro.style.cursor='grabbing'});
 quadro.addEventListener('pointermove',e=>{if(!arrastando)return;dx=e.clientX-arrastando.x;dy=e.clientY-arrastando.y;desenharAjuste()});
 ['pointerup','pointercancel'].forEach(t=>quadro.addEventListener(t,()=>{arrastando=null;quadro.style.cursor='grab'}));
+addEventListener('resize',desenharAjuste);
 function fotoFinal(){if(!fotoImg)return url;const W=1080,H=1350,c=document.createElement('canvas');c.width=W;c.height=H;
- const q=quadro.getBoundingClientRect(),k=W/q.width,ctx=c.getContext('2d');
- const w=fotoImg.naturalWidth*escalaBase*zoom*k,h=fotoImg.naturalHeight*escalaBase*zoom*k;
- ctx.drawImage(fotoImg,(W-w)/2+dx*k,(H-h)/2+dy*k,w,h);return c.toDataURL('image/jpeg',.9)}
+ const{q,w,h}=medidas(),k=W/q.width,ctx=c.getContext('2d');
+ ctx.drawImage(fotoImg,(W-w*k)/2+dx*k,(H-h*k)/2+dy*k,w*k,h*k);return c.toDataURL('image/jpeg',.9)}
 const enviarOriginal=$('enviar').onclick;
 $('enviar').onclick=()=>{if(fotoImg)url=fotoFinal();enviarOriginal();fotoImg=null;editor.hidden=true};
-
-// Perfil completo e personalizável
-const perfilEl=$('perfil'),avatarEl=perfilEl.querySelector('div'),usuarioEl=perfilEl.querySelector('div[style*="color:#5a5e6e"]');
-const extras=document.createElement('div');extras.style.cssText='display:grid;gap:6px;margin-top:6px';
-extras.innerHTML=`<div id="pfCategoria" style="color:#5a5e6e;font-size:13px"></div>
-<a id="pfLink" target="_blank" rel="noopener" style="color:#2340d9;font-weight:600;font-size:14px;text-decoration:none"></a>
-<div id="pfCidade" style="color:#5a5e6e;font-size:13px"></div>
-<div id="pfPrivado" hidden style="font-size:13px;font-weight:600">Conta privada</div>`;
-$('bio').after(extras);
-const formExtra=document.createElement('div');formExtra.style.cssText='display:grid;gap:8px';
-const campo=(id,ph)=>`<input id="${id}" placeholder="${ph}" aria-label="${ph}" style="min-height:44px;border:1px solid #d9dbe3;border-radius:12px;padding:0 12px">`;
-formExtra.innerHTML=`
-<label style="min-height:44px;border:1px solid #d9dbe3;border-radius:12px;display:flex;align-items:center;justify-content:center;font:600 13px Figtree,sans-serif;cursor:pointer">Trocar foto do perfil
-<input id="pfFoto" type="file" accept="image/*" style="position:absolute;opacity:0;width:1px;height:1px"></label>
-${campo('pfInUsuario','Usuário (@)')}
-${campo('pfInCategoria','Categoria (ex.: Fotografia)')}
-${campo('pfInLink','Link (ex.: seu site)')}
-${campo('pfInCidade','Cidade')}
-<label style="display:flex;align-items:center;gap:10px;font-size:14px;min-height:44px">
-<input id="pfInPrivado" type="checkbox" style="width:20px;height:20px"> Conta privada</label>
-<div style="display:flex;align-items:center;gap:10px;font-size:14px">Cor do perfil
-${['#2340d9','#b8406a','#1f5f7a','#4f7d46','#7a4f2f','#4a3a9c'].map(c=>`<button type="button" class="pfCor" data-cor="${c}" aria-label="Cor ${c}" style="width:36px;height:36px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #d9dbe3;background:${c}"></button>`).join('')}
-</div>`;
-$('form').insertBefore(formExtra,$('salvar'));
-let pf=store.get('perfilCompleto',{});
-function aplicarPerfil(){
- if(pf.foto)avatarEl.style.background=`center/cover url("${pf.foto}")`;
- else if(pf.cor)avatarEl.style.background=`linear-gradient(160deg,${pf.cor},#14161f)`;
- if(pf.usuario)usuarioEl.textContent='@'+pf.usuario;
- extras.querySelector('#pfCategoria').textContent=pf.categoria||'';
- const link=extras.querySelector('#pfLink');
- link.textContent=pf.link?pf.link.replace(/^https?:\/\//,''):'';link.href=pf.link?(pf.link.startsWith('http')?pf.link:'https://'+pf.link):'#';link.hidden=!pf.link;
- extras.querySelector('#pfCidade').textContent=pf.cidade||'';
- extras.querySelector('#pfPrivado').hidden=!pf.privado;
- document.querySelector('header h1').style.color=pf.cor||'#2340d9';
-}
-const editarOriginal=$('editar').onclick;
-$('editar').onclick=()=>{editarOriginal();
- formExtra.querySelector('#pfInUsuario').value=pf.usuario||usuarioEl.textContent.replace('@','');
- formExtra.querySelector('#pfInCategoria').value=pf.categoria||'';
- formExtra.querySelector('#pfInLink').value=pf.link||'';
- formExtra.querySelector('#pfInCidade').value=pf.cidade||'';
- formExtra.querySelector('#pfInPrivado').checked=!!pf.privado};
-formExtra.querySelector('#pfFoto').onchange=e=>{const f=e.target.files[0];if(!f)return;
- const i=new Image();i.onload=()=>{const c=document.createElement('canvas');c.width=c.height=400;
-  const m=Math.min(i.naturalWidth,i.naturalHeight);
-  c.getContext('2d').drawImage(i,(i.naturalWidth-m)/2,(i.naturalHeight-m)/2,m,m,0,0,400,400);
-  pf.foto=c.toDataURL('image/jpeg',.85);aplicarPerfil()};i.src=URL.createObjectURL(f)};
-formExtra.querySelectorAll('.pfCor').forEach(b=>b.onclick=()=>{pf.cor=b.dataset.cor;delete pf.foto;aplicarPerfil()});
-const salvarPf=$('salvar').onclick;
-$('salvar').onclick=()=>{salvarPf();
- pf.usuario=formExtra.querySelector('#pfInUsuario').value.trim().toLowerCase().replace(/^@/,'').replace(/\s+/g,'.')||pf.usuario;
- pf.categoria=formExtra.querySelector('#pfInCategoria').value.trim();
- pf.link=formExtra.querySelector('#pfInLink').value.trim();
- pf.cidade=formExtra.querySelector('#pfInCidade').value.trim();
- pf.privado=formExtra.querySelector('#pfInPrivado').checked;
- store.set('perfilCompleto',pf);aplicarPerfil()};
-aplicarPerfil();
-
-// URL de cada conta: rede.jonatasnapivosk.com.br/#/@usuario
-const urlConta=u=>location.origin+'/'+u;
-const telaConta=document.createElement('section');
-telaConta.hidden=true;telaConta.style.cssText='flex:1;min-height:0;overflow-y:auto;padding:16px;text-align:center';
-document.querySelector('nav[aria-label="Principal"]').before(telaConta);
-const biosDemo={'marina.alves':'Praia, luz e fim de tarde.','caio.nunes':'Serra, neblina e café.','lia.souza':'Cores do caminho.','theo.lima':'Noite e cidade.','bia.rocha':'Retratos e ruas.'};
-const coresDemo=['#f2a65a,#b8406a','#6fc3b2,#1f5f7a','#e8d16b,#4f7d46','#a9b8ff,#4a3a9c','#ff9c8a,#7a2f4f'];
-let seguindo=store.get('seguindo',{});
-function mostrarConta(usuario){
- const demo=usuariosBase.find(u=>u.usuario===usuario),eu=sessao(),minha=eu&&eu.usuario===usuario;
- if(!demo&&!minha){telaConta.innerHTML='<p style="color:#5a5e6e">Conta não encontrada.</p>';telaConta.hidden=false;telas.forEach(t=>t.hidden=true);$('msgs').hidden=true;return}
- const nome=minha?eu.nome:demo.nome,bio=minha?$('bio').textContent:(biosDemo[usuario]||'');
- const cor=minha?(pf.cor||'#2340d9'):null,grad=minha?null:coresDemo[usuariosBase.indexOf(demo)%coresDemo.length];
- const foto=minha&&pf.foto?`center/cover url("${pf.foto}")`:`linear-gradient(160deg,${grad||cor+',#14161f'})`;
- telaConta.innerHTML=`
- <button id="voltarConta" aria-label="Voltar" style="float:left;min-height:44px;min-width:44px;border:1px solid #d9dbe3;border-radius:12px;background:#fff;color:#14161f">‹</button>
- <div style="clear:both;width:96px;height:96px;border-radius:50%;margin:0 auto;background:${foto}"></div>
- <h2 style="margin:10px 0 2px">${nome}</h2><div style="color:#5a5e6e">@${usuario}</div>
- <p>${bio}</p>
- <p style="color:#2340d9;font-weight:600;font-size:13px;overflow-wrap:anywhere">${urlConta(usuario)}</p>
- <div style="display:flex;justify-content:space-around"><div><b>${minha?$('grade').children.length:6}</b><br>publicações</div>
- <div><b>${minha?248:120+usuario.length*17+(seguindo[usuario]?1:0)}</b><br>seguidores</div><div><b>${minha?180:90+usuario.length*11}</b><br>seguindo</div></div>
- ${minha?'<button id="copiarUrl" style="min-height:44px;width:100%;margin-top:14px;border:0;border-radius:12px;background:#2340d9;color:#fff;font:700 14px Figtree,sans-serif">Copiar link do meu perfil</button>'
- :`<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px">
- <button id="seguirConta" style="min-height:44px;border:0;border-radius:12px;background:${seguindo[usuario]?'#eef0f6':'#2340d9'};color:${seguindo[usuario]?'#14161f':'#fff'};font:700 14px Figtree,sans-serif">${seguindo[usuario]?'Seguindo':'Seguir'}</button>
- <button id="copiarUrl" style="min-height:44px;border:1px solid #d9dbe3;border-radius:12px;background:#fff;color:#14161f;font:600 14px Figtree,sans-serif">Copiar link</button></div>`}
- <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:16px">
- ${[0,1,2,3,4,5].map(i=>`<div style="aspect-ratio:1;background:linear-gradient(${160+i*25}deg,${grad||cor+',#14161f'})"></div>`).join('')}</div>`;
- telas.forEach(t=>t.hidden=true);$('msgs').hidden=true;telaConta.hidden=false;
- telaConta.querySelector('#voltarConta').onclick=()=>{history.pushState(null,'','/');rota()};
- const copiar=telaConta.querySelector('#copiarUrl');
- copiar.onclick=()=>navigator.clipboard&&navigator.clipboard.writeText(urlConta(usuario)).then(()=>{copiar.textContent='Link copiado!'});
- const seguir=telaConta.querySelector('#seguirConta');
- if(seguir)seguir.onclick=()=>{seguindo[usuario]=!seguindo[usuario];store.set('seguindo',seguindo);mostrarConta(usuario)};
-}
-function rota(){const m=location.pathname.match(/^\/@?([a-z0-9._]+)\/?$/i)||location.hash.match(/^#\/@?([a-z0-9._]+)$/i);
- if(m&&m[1]!=='index.html')mostrarConta(m[1].toLowerCase());else{telaConta.hidden=true;ir(0)}}
-addEventListener('hashchange',rota);
-// Busca: tocar numa pessoa abre a URL dela
-[...$('pessoas').children].forEach((li,i)=>{const u=usuariosBase[i];if(!u)return;
- li.style.cursor='pointer';li.onclick=()=>{history.pushState(null,'','/'+u.usuario);rota()}});
-// Compartilhar perfil copia a URL da conta
-$('partilhar').onclick=()=>{const eu=sessao(),u=(pf.usuario||(eu&&eu.usuario)||'seuusuario');
- const ok=()=>$('copiado').textContent='Link copiado: '+urlConta(u),erro=()=>$('copiado').textContent=urlConta(u);
- navigator.clipboard?navigator.clipboard.writeText(urlConta(u)).then(ok,erro):erro()};
-rota();
 </script>
 </body>
 </html>
