@@ -294,6 +294,20 @@ feed.addEventListener('touchend',e=>{if(inicioY===null)return;const d=e.changedT
  inicioY=null;indicador.style.transform='translate(-50%,-60px)';
  if(puxando&&d>90){indicador.textContent='Atualizando…';indicador.style.transform='translate(-50%,8px)';
   setTimeout(()=>location.reload(),350)}puxando=false},{passive:true});
+
+// Busca incluindo as contas criadas neste aparelho
+function renderPessoas(){const q=$('q').value.toLowerCase().trim();
+ const todas=[...usuariosBase,...contas.map(c=>({nome:c.nome,usuario:c.usuario}))];
+ const achadas=todas.filter(u=>u.nome.toLowerCase().includes(q)||u.usuario.toLowerCase().includes(q.replace(/^@/,'')));
+ $('pessoas').replaceChildren(...(achadas.length?achadas.map(u=>{
+  const li=document.createElement('li');li.style.cssText='cursor:pointer;padding:6px 0;line-height:1.4';
+  li.innerHTML='<b></b> <span style="color:#5a5e6e"></span>';
+  li.querySelector('b').textContent=u.nome;li.querySelector('span').textContent='@'+u.usuario;
+  li.onclick=()=>{history.pushState(null,'','/'+u.usuario);rota()};return li})
+ :[Object.assign(document.createElement('li'),{textContent:'Nenhum perfil encontrado.',style:'color:#5a5e6e'})]))}
+$('q').oninput=renderPessoas;
+abas[1].addEventListener('click',renderPessoas);
+renderPessoas();
 </script>
 </body>
 </html>
