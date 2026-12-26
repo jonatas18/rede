@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+<title>revela: página inicial</title>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>body.chat header,body.chat nav[aria-label="Principal"]{display:none!important}body.chat #msgs{padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px))!important}#baloes>*{flex:none}@media (max-height:500px){.rapida{display:none}#chat{gap:4px!important}}nav[aria-label="Principal"]{position:absolute;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:3;padding:6px!important;border:1px solid #e6e7ee!important;border-radius:28px;background:#ffffffbf;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 8px 24px #14161f33}div:has(>nav[aria-label="Principal"]){position:relative}main,#buscar,#publicar,#perfil,#msgs{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))!important}#lista>div:not(:has(video)){padding-bottom:96px!important}.like{bottom:110px!important}#lista>div:has(video){padding-bottom:0}html,body,body *{touch-action:pan-x pan-y}input{font-size:16px!important}main{scrollbar-width:none}main::-webkit-scrollbar{display:none}@media (max-height:600px){header{padding-top:4px!important;padding-bottom:0!important}nav[aria-label="Stories"] button>span{width:48px!important;height:48px!important}nav[aria-label="Principal"] svg{margin-bottom:0!important}nav[aria-label="Principal"] button{font-size:0!important}}#perfil>*{max-width:480px;margin-left:auto!important;margin-right:auto!important}nav[aria-label="Stories"]{position:sticky;top:0;z-index:1;background:#fff;transition:transform .55s cubic-bezier(.22,1,.36,1),opacity .45s ease,visibility .55s;will-change:transform,opacity}nav[aria-label="Stories"].some{transform:translateY(-105%);opacity:0;visibility:hidden}@media (prefers-reduced-motion:reduce){nav[aria-label="Stories"]{transition:none}}@keyframes mover{to{background-position:100% 100%}}.like[aria-pressed="true"]{background:#2340d9!important}@media (prefers-reduced-motion:reduce){#lista>div{animation:none!important}}button[aria-pressed="true"]{box-shadow:inset 0 -3px #2340d9}[hidden]{display:none!important}body{margin:0;background:#fff}button{cursor:pointer}nav[aria-label="Stories"]{scrollbar-width:none}nav[aria-label="Stories"]::-webkit-scrollbar{display:none}main [role="img"]{height:auto!important;aspect-ratio:4/5;max-height:65dvh}main img{max-height:70dvh;object-fit:cover}main article>div{flex-wrap:wrap}#publicar img{max-height:50dvh;object-fit:contain}body>div{padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px);box-sizing:border-box!important}@media (max-width:360px){header h1{font-size:23px!important}header,main article{padding-left:10px!important;padding-right:10px!important}nav[aria-label="Principal"]{left:6px!important;right:6px!important}nav[aria-label="Principal"] button{font-size:11px!important;padding:0}nav[aria-label="Stories"] button>span{width:56px!important;height:56px!important}}@media (min-width:700px){body{background:#eef0f6!important}body>div{max-width:680px!important;background:#fff;box-shadow:0 0 32px #14161f1a}main article,#publicar>*,#msgs>*{width:100%;max-width:520px;margin-left:auto!important;margin-right:auto!important;box-sizing:border-box}nav[aria-label="Principal"]{left:80px!important;right:80px!important}}</style>
+</head>
+<body>
+<div style="width:100%;max-width:600px;margin:0 auto;height:100vh;height:100dvh;display:flex;flex-direction:column;background:#fff;color:#14161f;font-family:Figtree,sans-serif">
+<header style="display:flex;justify-content:space-between;align-items:center;padding:14px 16px 8px"><h1 style="margin:0;font-size:28px;font-weight:800;color:#2340d9">revela</h1><button style="min-height:44px;border:0;background:none;font:600 14px Figtree,sans-serif;color:#14161f" id="abrirMsg">Mensagens</button></header>
+<main style="flex:1;min-height:0;overflow-y:auto"><nav aria-label="Stories" style="flex:none;display:flex;gap:12px;overflow-x:auto;padding:4px 16px 12px;border-bottom:1px solid #e6e7ee"><button aria-label="Ver story de Seu story" style="flex:none;border:0;background:none;padding:0;display:flex;flex-direction:column;align-items:center;gap:6px;font:500 12px Figtree,sans-serif;color:#14161f"><span style="width:68px;height:68px;border-radius:50%;border:3px solid #c9cdda;padding:3px;box-sizing:border-box"><span style="display:block;width:100%;height:100%;border-radius:50%;background:linear-gradient(160deg,#c9cdda,#8b90a3)"></span></span>Seu story</button><button aria-label="Ver story de Marina" style="flex:none;border:0;background:none;padding:0;display:flex;flex-direction:column;align-items:center;gap:6px;font:500 12px Figtree,sans-serif;color:#14161f"><span style="width:68px;height:68px;border-radius:50%;border:3px solid #2340d9;padding:3px;box-sizing:border-box"><span style="display:block;width:100%;height:100%;border-radius:50%;background:linear-gradient(160deg,#f2a65a,#b8406a)"></span></span>Marina</button><button aria-label="Ver story de Caio" style="flex:none;border:0;background:none;padding:0;display:flex;flex-direction:column;align-items:center;gap:6px;font:500 12px Figtree,sans-serif;color:#14161f"><span style="width:68px;height:68px;border-radius:50%;border:3px solid #2340d9;padding:3px;box-sizing:border-box"><span style="display:block;width:100%;height:100%;border-radius:50%;background:linear-gradient(160deg,#6fc3b2,#1f5f7a)"></span></span>Caio</button><button aria-label="Ver story de Lia" style="flex:none;border:0;background:none;padding:0;display:flex;flex-direction:column;align-items:center;gap:6px;font:500 12px Figtree,sans-serif;color:#14161f"><span style="width:68px;height:68px;border-radius:50%;border:3px solid #2340d9;padding:3px;box-sizing:border-box"><span style="display:block;width:100%;height:100%;border-radius:50%;background:linear-gradient(160deg,#e8d16b,#4f7d46)"></span></span>Lia</button><button aria-label="Ver story de Theo" style="flex:none;border:0;background:none;padding:0;display:flex;flex-direction:column;align-items:center;gap:6px;font:500 12px Figtree,sans-serif;color:#14161f"><span style="width:68px;height:68px;border-radius:50%;border:3px solid #2340d9;padding:3px;box-sizing:border-box"><span style="display:block;width:100%;height:100%;border-radius:50%;background:linear-gradient(160deg,#a9b8ff,#4a3a9c)"></span></span>Theo</button><button aria-label="Ver story de Bia" style="flex:none;border:0;background:none;padding:0;display:flex;flex-direction:column;align-items:center;gap:6px;font:500 12px Figtree,sans-serif;color:#14161f"><span style="width:68px;height:68px;border-radius:50%;border:3px solid #2340d9;padding:3px;box-sizing:border-box"><span style="display:block;width:100%;height:100%;border-radius:50%;background:linear-gradient(160deg,#ff9c8a,#7a2f4f)"></span></span>Bia</button></nav>
+<article style="display:flex;flex-direction:column;gap:10px;padding:16px 16px 4px"><div style="display:flex;gap:10px;align-items:center"><span style="width:36px;height:36px;border-radius:18px;background:#2c5d7c"></span><div><div style="font-weight:700;font-size:14px">Marina Alves</div><div style="font-size:12px;color:#5a5e6e">Praia do Rosa</div></div></div><div role="img" aria-label="Foto de Marina Alves" style="height:340px;border-radius:12px;background:radial-gradient(circle at 70% 30%,#fff6 0 36px,transparent 37px),linear-gradient(170deg,#f2a65a 0 55%,#2c5d7c 55%)"></div><div style="display:flex;gap:8px"><button style="min-height:44px;padding:0 14px;border:1px solid #d9dbe3;border-radius:22px;background:#fff;font:600 13px Figtree,sans-serif;color:#14161f">Curtir</button><button style="min-height:44px;padding:0 14px;border:1px solid #d9dbe3;border-radius:22px;background:#fff;font:600 13px Figtree,sans-serif;color:#14161f">Comentar</button><button style="min-height:44px;padding:0 14px;border:1px solid #d9dbe3;border-radius:22px;background:#fff;font:600 13px Figtree,sans-serif;color:#14161f">Enviar</button></div><div style="font-size:14px;line-height:1.45"><b>128 curtidas</b><br>Fim de tarde que valeu a viagem.</div></article><article style="display:flex;flex-direction:column;gap:10px;padding:16px 16px 4px"><div style="display:flex;gap:10px;align-items:center"><span style="width:36px;height:36px;border-radius:18px;background:#3f6b45"></span><div><div style="font-weight:700;font-size:14px">Caio Nunes</div><div style="font-size:12px;color:#5a5e6e">Serra da Mantiqueira</div></div></div><div role="img" aria-label="Foto de Caio Nunes" style="height:340px;border-radius:12px;background:radial-gradient(circle at 70% 30%,#fff6 0 36px,transparent 37px),linear-gradient(170deg,#a9c8e8 0 55%,#3f6b45 55%)"></div><div style="display:flex;gap:8px"><button style="min-height:44px;padding:0 14px;border:1px solid #d9dbe3;border-radius:22px;background:#fff;font:600 13px Figtree,sans-serif;color:#14161f">Curtir</button><button style="min-height:44px;padding:0 14px;border:1px solid #d9dbe3;border-radius:22px;background:#fff;font:600 13px Figtree,sans-serif;color:#14161f">Comentar</button><button style="min-height:44px;padding:0 14px;border:1px solid #d9dbe3;border-radius:22px;background:#fff;font:600 13px Figtree,sans-serif;color:#14161f">Enviar</button></div><div style="font-size:14px;line-height:1.45"><b>94 curtidas</b><br>Acordei cedo e a neblina ainda estava lá.</div></article></main>
+<section id="buscar" hidden style="flex:1;min-height:0;overflow-y:auto;padding:16px"><input id="q" aria-label="Buscar" placeholder="Buscar pessoas" style="box-sizing:border-box;width:100%;min-height:44px;padding:10px 12px;border:1px solid #d9dbe3;border-radius:12px;font:500 14px Figtree,sans-serif"><ul id="pessoas" style="list-style:none;padding:0;line-height:3"><li>Marina Alves</li><li>Caio Nunes</li><li>Lia Souza</li><li>Theo Lima</li><li>Bia Rocha</li></ul></section>
+<section id="publicar" hidden style="flex:1;min-height:0;overflow-y:auto;padding:16px"><h2>Nova publicação</h2><input id="foto" type="file" accept="image/*" aria-label="Escolher foto" style="box-sizing:border-box;width:100%;min-height:44px;padding:10px 12px;border:1px solid #d9dbe3;border-radius:12px;font:500 14px Figtree,sans-serif"><img id="previa" alt="Prévia da foto" hidden style="width:100%;border-radius:12px;margin-top:12px"><input id="legenda" aria-label="Legenda" placeholder="Escreva uma legenda" style="box-sizing:border-box;width:100%;min-height:44px;padding:10px 12px;border:1px solid #d9dbe3;border-radius:12px;font:500 14px Figtree,sans-serif;margin-top:12px"><button id="enviar" style="box-sizing:border-box;width:100%;min-height:44px;padding:10px 12px;border:1px solid #d9dbe3;border-radius:12px;font:500 14px Figtree,sans-serif;margin-top:12px;background:#2340d9;color:#fff">Publicar</button><p id="aviso" role="status"></p></section>
+<section id="reels" hidden style="flex:1;min-height:0;position:relative;background:#000">
+<label style="position:absolute;z-index:2;top:12px;right:12px;padding:12px 14px;border-radius:22px;background:#000a;color:#fff;font-size:13px;cursor:pointer">Adicionar vídeo<input id="video" type="file" accept="video/*" style="position:absolute;opacity:0;width:1px;height:1px"></label>
+<div id="lista" style="height:100%;overflow-y:auto;scroll-snap-type:y mandatory"><div style="position:relative;height:100%;scroll-snap-align:start;overflow:hidden;color:#fff;display:flex;align-items:flex-end;padding:16px;box-sizing:border-box;text-shadow:0 1px 4px #000;background:linear-gradient(160deg,#f2a65a,#2c5d7c,#f2a65a);background-size:300% 300%;animation:mover 6s ease-in-out infinite alternate"><div><b>Marina Alves</b><br>Ondas no fim da tarde</div><button class="like" aria-pressed="false" style="position:absolute;right:12px;bottom:80px;min-height:44px;padding:0 14px;border:0;border-radius:22px;background:#0008;color:#fff">Curtir</button></div><div style="position:relative;height:100%;scroll-snap-align:start;overflow:hidden;color:#fff;display:flex;align-items:flex-end;padding:16px;box-sizing:border-box;text-shadow:0 1px 4px #000;background:linear-gradient(160deg,#a9c8e8,#3f6b45,#a9c8e8);background-size:300% 300%;animation:mover 6s ease-in-out infinite alternate"><div><b>Caio Nunes</b><br>Neblina na serra</div><button class="like" aria-pressed="false" style="position:absolute;right:12px;bottom:80px;min-height:44px;padding:0 14px;border:0;border-radius:22px;background:#0008;color:#fff">Curtir</button></div></div></section>
+<section id="perfil" hidden style="flex:1;min-height:0;overflow-y:auto;padding:16px;text-align:center">
+<div style="width:96px;height:96px;border-radius:50%;margin:0 auto;background:linear-gradient(160deg,#a9b8ff,#4a3a9c)"></div>
+<h2 id="nome" style="margin:10px 0 2px">Seu nome</h2><div style="color:#5a5e6e">@seuusuario</div>
+<p id="bio">Fotografando o que me faz parar.</p><p style="color:#5a5e6e;font-size:13px">Fotografia de natureza e viagens</p>
+<div style="display:flex;justify-content:space-around"><div><b id="total">6</b><br>publicações</div><div><b>248</b><br>seguidores</div><div><b>180</b><br>seguindo</div></div>
+<button id="editar" style="min-height:44px;border:1px solid #d9dbe3;border-radius:12px;background:#fff;color:#14161f;font:600 13px Figtree,sans-serif;width:100%;margin-top:14px">Editar perfil</button><button id="partilhar" style="min-height:44px;border:1px solid #d9dbe3;border-radius:12px;background:#fff;color:#14161f;font:600 13px Figtree,sans-serif;width:100%;margin-top:8px">Compartilhar perfil</button><p id="copiado" role="status" style="margin:6px 0"></p>
+<div id="form" hidden style="display:grid;gap:8px;margin-top:8px"><input id="inNome" aria-label="Nome" style="min-height:44px;border:1px solid #d9dbe3;border-radius:12px;background:#fff;color:#14161f;font:600 13px Figtree,sans-serif;padding:0 12px"><input id="inBio" aria-label="Bio" style="min-height:44px;border:1px solid #d9dbe3;border-radius:12px;background:#fff;color:#14161f;font:600 13px Figtree,sans-serif;padding:0 12px"><button id="salvar" style="min-height:44px;border:1px solid #d9dbe3;border-radius:12px;background:#fff;color:#14161f;font:600 13px Figtree,sans-serif;background:#2340d9;color:#fff">Salvar</button></div>
+<div style="display:flex;gap:16px;justify-content:center;margin:16px 0"><div style="font-size:12px"><div style="width:60px;height:60px;border-radius:50%;background:linear-gradient(160deg,#f2a65a,#b8406a);margin-bottom:4px"></div>Viagens</div><div style="font-size:12px"><div style="width:60px;height:60px;border-radius:50%;background:linear-gradient(160deg,#6fc3b2,#1f5f7a);margin-bottom:4px"></div>Natureza</div><div style="font-size:12px"><div style="width:60px;height:60px;border-radius:50%;background:linear-gradient(160deg,#e8d16b,#7a4f2f);margin-bottom:4px"></div>Café</div></div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px"><button id="abaPub" aria-pressed="true" style="min-height:44px;border:1px solid #d9dbe3;border-radius:12px;background:#fff;color:#14161f;font:600 13px Figtree,sans-serif">Publicações</button><button id="abaSal" aria-pressed="false" style="min-height:44px;border:1px solid #d9dbe3;border-radius:12px;background:#fff;color:#14161f;font:600 13px Figtree,sans-serif">Salvas</button></div>
+<div id="grade" style="display:grid;grid-template-columns:repeat(3,1fr);gap:4px"><button aria-label="Ampliar foto 1" class="mini" style="border:0;padding:0;aspect-ratio:1;background:linear-gradient(160deg,#f2a65a 55%,#2c5d7c 55%)"></button><button aria-label="Ampliar foto 2" class="mini" style="border:0;padding:0;aspect-ratio:1;background:linear-gradient(185deg,#a9c8e8 55%,#3f6b45 55%)"></button><button aria-label="Ampliar foto 3" class="mini" style="border:0;padding:0;aspect-ratio:1;background:linear-gradient(210deg,#e8d16b 55%,#7a4f2f 55%)"></button><button aria-label="Ampliar foto 4" class="mini" style="border:0;padding:0;aspect-ratio:1;background:linear-gradient(235deg,#ff9c8a 55%,#7a2f4f 55%)"></button><button aria-label="Ampliar foto 5" class="mini" style="border:0;padding:0;aspect-ratio:1;background:linear-gradient(260deg,#6fc3b2 55%,#1f5f7a 55%)"></button><button aria-label="Ampliar foto 6" class="mini" style="border:0;padding:0;aspect-ratio:1;background:linear-gradient(285deg,#a9b8ff 55%,#4a3a9c 55%)"></button></div>
+<p id="vazio" hidden style="color:#5a5e6e">Nenhuma publicação ainda. Toque em Publicar.</p>
+</section>
+<section id="msgs" hidden style="flex:1;min-height:0;display:flex;flex-direction:column;padding:12px 16px;gap:8px">
+<input id="achar" aria-label="Buscar conversa" placeholder="Buscar conversa" style="min-height:44px;border:1px solid #d9dbe3;border-radius:12px;background:#fff;color:#14161f;padding:0 12px"><div id="conversas" style="display:grid;gap:8px"></div>
+<div id="chat" hidden style="flex:1;min-height:0;display:flex;flex-direction:column;gap:8px">
+<div style="display:flex;gap:8px;align-items:center;flex:none"><button id="voltar" aria-label="Voltar" style="min-height:44px;min-width:44px;flex:none;border:1px solid #d9dbe3;border-radius:12px;background:#fff;color:#14161f;padding:0 10px">‹</button><span id="avatar" style="width:40px;height:40px;border-radius:50%;flex:none"></span><div style="flex:1;min-width:0"><b id="com"></b><small id="status" style="display:block;color:#5a5e6e"></small></div><button id="lupa" style="min-height:44px;min-width:44px;flex:none;border:1px solid #d9dbe3;border-radius:12px;background:#fff;color:#14161f;padding:0 10px">Buscar</button><button id="apagar" style="min-height:44px;min-width:44px;flex:none;border:1px solid #d9dbe3;border-radius:12px;background:#fff;color:#14161f;padding:0 10px">Apagar</button></div>
+<input id="filtro" hidden aria-label="Buscar na conversa" placeholder="Buscar na conversa" style="min-height:44px;min-width:44px;flex:none;border:1px solid #d9dbe3;border-radius:12px;background:#fff;color:#14161f;padding:0 10px;flex:none">
+<div id="baloes" role="log" style="flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:8px"></div>
+<small id="digitando" role="status"></small><div style="display:flex;gap:8px;overflow-x:auto;flex:none"><button class="rapida" style="min-height:44px;border:1px solid #d9dbe3;border-radius:12px;background:#fff;color:#14161f;padding:0 12px;flex:none">Oi!</button><button class="rapida" style="min-height:44px;border:1px solid #d9dbe3;border-radius:12px;background:#fff;color:#14161f;padding:0 12px;flex:none">Que foto linda!</button><button class="rapida" style="min-height:44px;border:1px solid #d9dbe3;border-radius:12px;background:#fff;color:#14161f;padding:0 12px;flex:none">Vamos sim</button><button class="rapida" style="min-height:44px;border:1px solid #d9dbe3;border-radius:12px;background:#fff;color:#14161f;padding:0 12px;flex:none">Obrigado</button></div><div style="display:flex;gap:8px"><label style="min-height:44px;border:1px solid #d9dbe3;border-radius:12px;background:#fff;color:#14161f;padding:0 12px;display:flex;align-items:center;font-size:13px">Foto<input id="anexo" type="file" accept="image/*" style="position:absolute;opacity:0;width:1px;height:1px"></label><input id="texto" aria-label="Mensagem" placeholder="Escreva uma mensagem" style="min-height:44px;border:1px solid #d9dbe3;border-radius:12px;background:#fff;color:#14161f;font:500 14px Figtree,sans-serif;padding:0 12px;flex:1;min-width:0"><button id="mandar" style="min-height:44px;border:1px solid #d9dbe3;border-radius:12px;background:#fff;color:#14161f;font:500 14px Figtree,sans-serif;padding:0 12px;background:#2340d9;color:#fff">Enviar</button></div>
+</div></section>
+<div id="zoom" hidden role="dialog" aria-label="Foto ampliada" style="position:fixed;inset:0;z-index:5;background:#000d;display:grid;place-items:center"><button id="fechar" aria-label="Fechar foto" style="border:0;width:min(90vw,90vh);aspect-ratio:1"></button></div>
+<nav aria-label="Principal" style="display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid #e6e7ee;padding:4px 0 10px"><button aria-label="Início" style="min-height:48px;border:0;background:none;font:700 13px Figtree,sans-serif;color:#2340d9"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:block;margin:0 auto 2px"><path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/></svg>Início</button><button aria-label="Buscar" style="min-height:48px;border:0;background:none;font:500 13px Figtree,sans-serif;color:#14161f"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:block;margin:0 auto 2px"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Buscar</button><button aria-label="Publicar" style="min-height:48px;border:0;background:none;font:500 13px Figtree,sans-serif;color:#14161f"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:block;margin:0 auto 2px"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M12 8v8M8 12h8"/></svg>Publicar</button><button aria-label="Reels" style="min-height:48px;border:0;background:none;font:500 13px Figtree,sans-serif;color:#14161f"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" style="display:block;margin:0 auto 2px"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M10 8l6 4-6 4z"/></svg>Reels</button><button aria-label="Perfil" style="min-height:48px;border:0;background:none;font:500 13px Figtree,sans-serif;color:#14161f"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:block;margin:0 auto 2px"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>Perfil</button></nav>
+</div>
+<script>
+const $=i=>document.getElementById(i),feed=document.querySelector('main');
+const abas=[...document.querySelectorAll('nav[aria-label="Principal"] button')];
+const telas=[feed,$('buscar'),$('publicar'),$('reels'),$('perfil')];
+function ir(n){telas.forEach((t,i)=>t.hidden=i!==n);
+abas.forEach((b,i)=>{b.style.color=i===n?'#2340d9':'#14161f';b.style.fontWeight=i===n?700:500});
+document.querySelector('nav[aria-label="Stories"]').style.display=n?'none':'flex'}
+abas.forEach((b,i)=>b.onclick=()=>ir(i));
+$('q').oninput=e=>[...$('pessoas').children].forEach(l=>l.hidden=!l.textContent.toLowerCase().includes(e.target.value.toLowerCase()));
+let url='';
+$('foto').onchange=e=>{const f=e.target.files[0];if(!f)return;url=URL.createObjectURL(f);$('previa').src=url;$('previa').hidden=false;$('aviso').textContent=''};
+$('enviar').onclick=()=>{if(!url){$('aviso').textContent='Escolha uma foto primeiro.';return}
+const nova=()=>{const i=new Image();i.src=url;i.alt=$('legenda').value||'Sua foto';return i};
+const g=nova();g.style.cssText='width:100%;aspect-ratio:1;object-fit:cover';$('grade').prepend(g);
+const a=document.createElement('article');a.style.padding='16px';const f=nova();f.style.cssText='width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:12px';
+const p=document.createElement('p');p.textContent=$('legenda').value;a.append(f,p);feed.querySelector('nav').after(a);
+$('total').textContent=$('grade').children.length;aba(false);url='';$('foto').value=$('legenda').value='';$('previa').hidden=true;ir(0);feed.scrollTop=0};
+function aba(sal){$('grade').hidden=sal;$('vazio').hidden=!sal&&$('grade').children.length>0;
+$('vazio').textContent=sal?'Nenhuma foto salva ainda.':'Nenhuma publicação ainda. Toque em Publicar.';
+$('abaPub').setAttribute('aria-pressed',!sal);$('abaSal').setAttribute('aria-pressed',sal)}
+$('abaPub').onclick=()=>aba(false);$('abaSal').onclick=()=>aba(true);
+$('editar').onclick=()=>{$('form').hidden=!$('form').hidden;$('inNome').value=$('nome').textContent;$('inBio').value=$('bio').textContent};
+$('salvar').onclick=()=>{$('nome').textContent=$('inNome').value.trim()||'Seu nome';$('bio').textContent=$('inBio').value.trim();$('form').hidden=true};
+const ver=new IntersectionObserver(l=>l.forEach(e=>e.intersectionRatio>.6?e.target.play().catch(()=>{}):e.target.pause()),{threshold:[0,.6]});
+$('lista').onclick=e=>{if(e.target.matches('.like'))e.target.setAttribute('aria-pressed',e.target.getAttribute('aria-pressed')!=='true');
+else if(e.target.tagName==='VIDEO')e.target.paused?e.target.play():e.target.pause()};
+$('video').onchange=e=>{const f=e.target.files[0];if(!f)return;const d=document.createElement('div');d.style.cssText='position:relative;height:100%;scroll-snap-align:start';
+const v=document.createElement('video');v.src=URL.createObjectURL(f);v.loop=v.muted=v.playsInline=true;v.style.cssText='width:100%;height:100%;object-fit:cover';
+d.append(v,document.querySelector('.like').cloneNode(true));d.lastChild.setAttribute('aria-pressed',false);$('lista').prepend(d);$('lista').scrollTop=0;ver.observe(v);e.target.value=''};
+let ultimo=0;const st=document.querySelector('nav[aria-label="Stories"]');
+feed.addEventListener('scroll',()=>{const y=Math.max(0,Math.min(feed.scrollTop,feed.scrollHeight-feed.clientHeight)),d=y-ultimo;
+if(y>10&&Math.abs(d)<8)return;ultimo=y;st.classList.toggle('some',d>0&&y>st.offsetHeight)},{passive:true});
+const agora=()=>new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+const dados={'Marina Alves':[['Viu a foto da praia?',0,'09:12']],'Caio Nunes':[['Bora fotografar a serra sábado?',0,'Ontem']],'Lia Souza':[['Adorei seu último post!',0,'Ontem']]};
+const info={'Marina Alves':['#f2a65a','online',1],'Caio Nunes':['#6fc3b2','visto há 2 h',1],'Lia Souza':['#e8d16b','online',0]};let quem='';
+function el(tag,texto,css){const e=document.createElement(tag);e.textContent=texto||'';e.style.cssText=css||'';return e}
+function listar(){const q=$('achar').value.toLowerCase();$('conversas').replaceChildren(...Object.entries(dados).filter(([n])=>n.toLowerCase().includes(q)).map(([n,m])=>{
+const [cor,,nova]=info[n],u=m[m.length-1]||['Sem mensagens',0,''];
+const x=el('button','','display:flex;gap:12px;align-items:center;text-align:left;padding:10px;border:1px solid #d9dbe3;border-radius:14px;background:#fff;color:#14161f');
+const meio=el('span','','flex:1;min-width:0');meio.append(el('b',n),el('span',u[0]||'Foto','display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis'));
+const fim=el('span',u[2],'font-size:12px;text-align:right');if(nova)fim.append(el('span','Nova','display:block;color:#2340d9;font-weight:700'));
+x.append(el('span','','width:48px;height:48px;border-radius:50%;flex:none;background:'+cor),meio,fim);x.onclick=()=>abrir(n);return x}))}
+function desenhar(){$('baloes').replaceChildren(...dados[quem].map(([t,eu,h,img],n)=>{
+const d=el('div',t,'max-width:80%;padding:10px 14px;border-radius:18px;overflow-wrap:anywhere;'+(eu?'align-self:flex-end;background:#2340d9;color:#fff':'align-self:flex-start;background:#eef0f6'));
+if(img){const i=el('img','','display:block;max-width:100%;border-radius:10px');i.src=img;i.alt='Foto enviada';i.onload=()=>$('baloes').scrollTop=1e9;d.append(i)}
+const m=dados[quem][n];
+d.append(el('small',(m[4]?'♥ ':'')+h+(eu?(dados[quem].slice(n+1).some(x=>!x[1])?' · Vista':' · Enviada'):''),'display:block;text-align:right;opacity:.8'));
+d.tabIndex=0;d.onclick=()=>{m[4]=!m[4];desenhar()};d.onkeydown=e=>{if(e.key==='Enter')d.click()};return d}));$('baloes').scrollTop=1e9}
+function abrir(n){quem=n;$('digitando').textContent='';info[n][2]=0;$('com').textContent=n;$('status').textContent=info[n][1];$('avatar').style.background=info[n][0];$('filtro').value='';$('filtro').hidden=true;document.body.classList.add('chat');$('conversas').hidden=$('achar').hidden=true;$('chat').hidden=false;desenhar()}
+function fechar(){document.body.classList.remove('chat');$('chat').hidden=true;$('conversas').hidden=$('achar').hidden=false;listar()}
+function postar(t,img){const para=quem;dados[para].push([t,1,agora(),img]);desenhar();
+$('digitando').textContent=para+' está digitando…';setTimeout(()=>{if(!dados[para])return;$('digitando').textContent='';dados[para].push(['Que legal! (resposta automática)',0,agora()]);if(quem===para&&!$('chat').hidden)desenhar();else{info[para][2]=1;listar()}},1200)}
+function mandar(){const t=$('texto').value.trim();if(!t)return;$('texto').value='';postar(t)}
+$('achar').oninput=listar;$('anexo').onchange=e=>{const f=e.target.files[0];if(f)postar('',URL.createObjectURL(f));e.target.value=''};
+$('mandar').onclick=mandar;$('texto').onkeydown=e=>{if(e.key==='Enter')mandar()};$('voltar').onclick=fechar;
+$('abrirMsg').onclick=()=>{ir(-1);$('msgs').hidden=false;fechar()};
+abas.forEach((x,i)=>x.onclick=()=>{$('msgs').hidden=true;ir(i)});
+$('grade').onclick=e=>{const f=e.target.closest('.mini,img');if(!f)return;const z=$('fechar');z.style.background=f.tagName==='IMG'?`center/contain no-repeat url("${f.src}")`:f.style.background;$('zoom').hidden=false;z.focus()};
+$('zoom').onclick=()=>$('zoom').hidden=true;
+$('partilhar').onclick=()=>{const ok=()=>$('copiado').textContent='Usuário copiado.',erro=()=>$('copiado').textContent='Não foi possível copiar.';navigator.clipboard?navigator.clipboard.writeText('@seuusuario').then(ok,erro):erro()};
+['gesturestart','gesturechange','dblclick'].forEach(t=>document.addEventListener(t,e=>e.preventDefault(),{passive:false}));
+document.addEventListener('wheel',e=>{if(e.ctrlKey)e.preventDefault()},{passive:false});
+$('apagar').onclick=()=>{const x=$('apagar');if(x.textContent!=='Confirmar?'){x.textContent='Confirmar?';setTimeout(()=>x.textContent='Apagar',3000);return}delete dados[quem];x.textContent='Apagar';fechar()};
+document.querySelectorAll('.rapida').forEach(x=>x.onclick=()=>postar(x.textContent));
+function filtrar(){const q=$('filtro').value.toLowerCase();[...$('baloes').children].forEach(d=>d.hidden=!d.textContent.toLowerCase().includes(q))}
+$('lupa').onclick=()=>{$('filtro').hidden=!$('filtro').hidden;$('filtro').value='';filtrar();if(!$('filtro').hidden)$('filtro').focus()};
+$('filtro').oninput=filtrar;
+new MutationObserver(filtrar).observe($('baloes'),{childList:true});
+const raiz=$('msgs').parentElement;
+if(window.visualViewport)visualViewport.addEventListener('resize',()=>{raiz.style.height=visualViewport.height+'px';$('baloes').scrollTop=1e9});
+
+// Interações do feed e stories
+const store={get(k,d){try{return JSON.parse(localStorage.getItem('revela-'+k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem('revela-'+k,JSON.stringify(v))}catch(e){}}};
+let curtidas=store.get('curtidas',{}),comentarios=store.get('comentarios',{});
+document.querySelectorAll('main article').forEach((a,i)=>{
+ const btns=a.querySelectorAll('button'),cont=a.querySelector('b'),base=parseInt(cont.textContent)||0;
+ const caixa=document.createElement('div');caixa.hidden=true;caixa.style.cssText='display:grid;gap:8px';
+ const lista=document.createElement('div');lista.style.cssText='display:grid;gap:6px;font-size:14px';
+ const linha=document.createElement('div');linha.style.cssText='display:flex;gap:8px';
+ const inp=document.createElement('input');inp.placeholder='Escreva um comentário';inp.setAttribute('aria-label','Comentário');inp.style.cssText='flex:1;min-width:0;min-height:44px;border:1px solid #d9dbe3;border-radius:22px;padding:0 14px';
+ const ok=document.createElement('button');ok.textContent='Enviar';ok.style.cssText='min-height:44px;padding:0 16px;border:0;border-radius:22px;background:#2340d9;color:#fff;font-weight:600';
+ linha.append(inp,ok);caixa.append(lista,linha);a.append(caixa);
+ const render=()=>{lista.replaceChildren(...(comentarios[i]||[]).map(c=>{const d=document.createElement('div');const b=document.createElement('b');b.textContent='Você ';d.append(b,document.createTextNode(c));return d}))};
+ const pintar=()=>{const on=!!curtidas[i];btns[0].textContent=on?'Curtido':'Curtir';btns[0].setAttribute('aria-pressed',on);btns[0].style.background=on?'#2340d9':'#fff';btns[0].style.color=on?'#fff':'#14161f';cont.textContent=(base+(on?1:0))+' curtidas'};
+ btns[0].onclick=()=>{curtidas[i]=!curtidas[i];store.set('curtidas',curtidas);pintar()};
+ btns[1].onclick=()=>{caixa.hidden=!caixa.hidden;if(!caixa.hidden)inp.focus()};
+ const enviar=()=>{const t=inp.value.trim();if(!t)return;(comentarios[i]=comentarios[i]||[]).push(t);store.set('comentarios',comentarios);inp.value='';render()};
+ ok.onclick=enviar;inp.onkeydown=e=>{if(e.key==='Enter')enviar()};
+ btns[2].onclick=async()=>{const dados={title:'revela',text:a.querySelector('div div').textContent+' no revela',url:location.href};
+   try{if(navigator.share)await navigator.share(dados);else{await navigator.clipboard.writeText(location.href);btns[2].textContent='Link copiado';setTimeout(()=>btns[2].textContent='Enviar',2000)}}catch(e){}};
+ pintar();render();
+});
+// Stories: visualizador em tela cheia
+const storyBtns=[...document.querySelectorAll('nav[aria-label="Stories"] button')];
+const tela=document.createElement('div');tela.hidden=true;tela.setAttribute('role','dialog');tela.setAttribute('aria-label','Story');
+tela.style.cssText='position:fixed;inset:0;z-index:6;background:#000;color:#fff;display:flex;flex-direction:column';
+tela.innerHTML='<div style="height:4px;background:#fff4;margin:12px;border-radius:2px"><div id="barraStory" style="height:100%;width:0;background:#fff;border-radius:2px"></div></div><div style="display:flex;justify-content:space-between;align-items:center;padding:0 16px"><b id="quemStory"></b><button id="fecharStory" aria-label="Fechar story" style="min-height:44px;min-width:44px;border:0;background:none;color:#fff;font-size:22px">✕</button></div><div id="fundoStory" style="flex:1;margin:12px;border-radius:16px"></div>';
+document.body.append(tela);
+let atual=0,timer=null,inicio=0;
+function mostrarStory(n){atual=(n+storyBtns.length)%storyBtns.length;const b=storyBtns[atual];
+ tela.querySelector('#quemStory').textContent=b.textContent.trim();
+ tela.querySelector('#fundoStory').style.background=b.querySelector('span span').style.background;
+ const barra=tela.querySelector('#barraStory');barra.style.transition='none';barra.style.width='0';
+ requestAnimationFrame(()=>{barra.style.transition='width 5s linear';barra.style.width='100%'});
+ clearTimeout(timer);timer=setTimeout(()=>mostrarStory(atual+1),5000)}
+storyBtns.forEach((b,i)=>b.onclick=()=>{if(i===0){ir(2);return}tela.hidden=false;mostrarStory(i)});
+tela.querySelector('#fecharStory').onclick=()=>{tela.hidden=true;clearTimeout(timer)};
+tela.querySelector('#fundoStory').onclick=e=>mostrarStory(atual+(e.clientX<innerWidth/2?-1:1));
+// Perfil salvo
+const perfilSalvo=store.get('perfil',null);
+if(perfilSalvo){$('nome').textContent=perfilSalvo.nome;$('bio').textContent=perfilSalvo.bio}
+const salvarOriginal=$('salvar').onclick;
+$('salvar').onclick=()=>{salvarOriginal();store.set('perfil',{nome:$('nome').textContent,bio:$('bio').textContent})};
+
+// Contas, login e IDs de usuário (guardados neste aparelho)
+const usuariosBase=[
+ {id:1,nome:'Marina Alves',usuario:'marina.alves'},
+ {id:2,nome:'Caio Nunes',usuario:'caio.nunes'},
+ {id:3,nome:'Lia Souza',usuario:'lia.souza'},
+ {id:4,nome:'Theo Lima',usuario:'theo.lima'},
+ {id:5,nome:'Bia Rocha',usuario:'bia.rocha'}];
+const hash=t=>{let h=0;for(const c of t)h=(h*31+c.charCodeAt(0))>>>0;return h.toString(36)};
+let contas=store.get('contas',[]);
+const sessao=()=>store.get('sessao',null);
+const telaLogin=document.createElement('div');
+telaLogin.style.cssText='position:fixed;inset:0;z-index:10;background:#fff;color:#14161f;font-family:Figtree,sans-serif;display:flex;align-items:center;justify-content:center;padding:24px;box-sizing:border-box';
+telaLogin.innerHTML=`<form style="width:100%;max-width:360px;display:grid;gap:12px">
+<h1 style="margin:0;font-size:40px;font-weight:800;color:#2340d9;text-align:center">revela</h1>
+<p id="subLogin" style="margin:0;text-align:center;color:#5a5e6e">Entre na sua conta</p>
+<input id="lgNome" placeholder="Nome completo" aria-label="Nome completo" hidden style="min-height:48px;border:1px solid #d9dbe3;border-radius:12px;padding:0 14px;font-size:16px">
+<input id="lgUsuario" placeholder="Usuário (ex.: jonatas.napivoski)" aria-label="Usuário" autocomplete="username" style="min-height:48px;border:1px solid #d9dbe3;border-radius:12px;padding:0 14px;font-size:16px">
+<input id="lgSenha" type="password" placeholder="Senha" aria-label="Senha" autocomplete="current-password" style="min-height:48px;border:1px solid #d9dbe3;border-radius:12px;padding:0 14px;font-size:16px">
+<p id="lgErro" role="alert" style="margin:0;color:#c62828;font-size:14px"></p>
+<button id="lgEntrar" style="min-height:48px;border:0;border-radius:12px;background:#2340d9;color:#fff;font:700 15px Figtree,sans-serif">Entrar</button>
+<button type="button" id="lgAlternar" style="min-height:44px;border:0;background:none;color:#2340d9;font:600 14px Figtree,sans-serif">Não tem conta? Criar conta</button>
+</form>`;
+document.body.append(telaLogin);
+let criando=false;
+const q=id=>telaLogin.querySelector('#'+id);
+q('lgAlternar').onclick=()=>{criando=!criando;q('lgNome').hidden=!criando;
+ q('subLogin').textContent=criando?'Crie sua conta':'Entre na sua conta';
+ q('lgEntrar').textContent=criando?'Criar conta':'Entrar';
+ q('lgAlternar').textContent=criando?'Já tem conta? Entrar':'Não tem conta? Criar conta';q('lgErro').textContent=''};
+function aplicarSessao(){const c=sessao();telaLogin.hidden=!!c;if(!c)return;
+ $('nome').textContent=c.nome;
+ document.querySelector('#perfil div[style*="color:#5a5e6e"]').textContent='@'+c.usuario;
+ store.set('perfil',{nome:c.nome,bio:$('bio').textContent})}
+telaLogin.querySelector('form').onsubmit=e=>{e.preventDefault();
+ const usuario=q('lgUsuario').value.trim().toLowerCase().replace(/^@/,'').replace(/\s+/g,'.'),senha=q('lgSenha').value;
+ const erro=t=>q('lgErro').textContent=t;
+ if(!/^[a-z0-9._]{3,30}$/.test(usuario))return erro('Usuário precisa ter de 3 a 30 letras, números, ponto ou _.');
+ if(senha.length<4)return erro('Senha precisa ter pelo menos 4 caracteres.');
+ if(criando){const nome=q('lgNome').value.trim();if(!nome)return erro('Escreva seu nome.');
+  if(usuariosBase.some(u=>u.usuario===usuario)||contas.some(u=>u.usuario===usuario))return erro('Esse usuário já existe. Escolha outro.');
+  const id=1000+contas.length+1,conta={id,nome,usuario,senha:hash(senha)};contas.push(conta);store.set('contas',contas);
+  store.set('sessao',{id,nome,usuario});aplicarSessao();return}
+ const conta=contas.find(u=>u.usuario===usuario);
+ if(!conta)return erro('Conta não encontrada. Crie uma conta primeiro.');
+ if(conta.senha!==hash(senha))return erro('Senha incorreta.');
+ store.set('sessao',{id:conta.id,nome:conta.nome,usuario:conta.usuario});aplicarSessao()};
+// IDs na busca de pessoas
+[...$('pessoas').children].forEach((li,i)=>{const u=usuariosBase[i];if(u)li.innerHTML='<b>'+u.nome+'</b> <span style="color:#5a5e6e">@'+u.usuario+'</span>'});
+// Sair da conta no perfil
+const sair=document.createElement('button');sair.textContent='Sair da conta';
+sair.style.cssText='min-height:44px;border:1px solid #d9dbe3;border-radius:12px;background:#fff;color:#c62828;font:600 13px Figtree,sans-serif;width:100%;margin-top:8px';
+sair.onclick=()=>{localStorage.removeItem('revela-sessao');aplicarSessao()};
+$('partilhar').after(sair);
+aplicarSessao();
+
+// Ajuste da foto antes de publicar: tamanho padronizado 4:5, arrastar e zoom
+const editor=document.createElement('div');editor.hidden=true;
+editor.style.cssText='margin-top:12px;display:grid;gap:10px';
+editor.innerHTML=`<div id="quadro" style="position:relative;width:100%;aspect-ratio:4/5;overflow:hidden;border-radius:12px;background:#eef0f6;touch-action:none;cursor:grab">
+<img id="ajustavel" alt="Ajuste da foto" draggable="false" style="position:absolute;left:50%;top:50%;max-width:none;user-select:none;-webkit-user-drag:none"></div>
+<label style="display:flex;align-items:center;gap:10px;font-size:13px;color:#5a5e6e">Zoom
+<input id="zoomFoto" type="range" min="1" max="3" step="0.01" value="1" aria-label="Zoom da foto" style="flex:1"></label>
+<p style="margin:0;font-size:13px;color:#5a5e6e">Arraste a foto para enquadrar. Todas as publicações saem no mesmo tamanho (4:5).</p>`;
+$('previa').after(editor);
+let fotoImg=null,escalaBase=1,zoom=1,dx=0,dy=0,arrastando=null;
+const quadro=editor.querySelector('#quadro'),ajustavel=editor.querySelector('#ajustavel'),zoomFoto=editor.querySelector('#zoomFoto');
+function desenharAjuste(){if(!fotoImg)return;const q=quadro.getBoundingClientRect();
+ escalaBase=Math.max(q.width/fotoImg.naturalWidth,q.height/fotoImg.naturalHeight);
+ const w=fotoImg.naturalWidth*escalaBase*zoom,h=fotoImg.naturalHeight*escalaBase*zoom;
+ dx=Math.max(-(w-q.width)/2,Math.min((w-q.width)/2,dx));
+ dy=Math.max(-(h-q.height)/2,Math.min((h-q.height)/2,dy));
+ ajustavel.style.width=w+'px';ajustavel.style.height=h+'px';
+ ajustavel.style.transform=`translate(calc(-50% + ${dx}px),calc(-50% + ${dy}px))`}
+$('foto').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;
+ const i=new Image();i.onload=()=>{fotoImg=i;zoom=1;dx=dy=0;zoomFoto.value=1;
+  ajustavel.src=i.src;editor.hidden=false;$('previa').hidden=true;desenharAjuste()};
+ i.src=URL.createObjectURL(f)});
+zoomFoto.oninput=()=>{zoom=+zoomFoto.value;desenharAjuste()};
+quadro.addEventListener('pointerdown',e=>{arrastando={x:e.clientX-dx,y:e.clientY-dy};quadro.setPointerCapture(e.pointerId);quadro.style.cursor='grabbing'});
+quadro.addEventListener('pointermove',e=>{if(!arrastando)return;dx=e.clientX-arrastando.x;dy=e.clientY-arrastando.y;desenharAjuste()});
+['pointerup','pointercancel'].forEach(t=>quadro.addEventListener(t,()=>{arrastando=null;quadro.style.cursor='grab'}));
+function fotoFinal(){if(!fotoImg)return url;const W=1080,H=1350,c=document.createElement('canvas');c.width=W;c.height=H;
+ const q=quadro.getBoundingClientRect(),k=W/q.width,ctx=c.getContext('2d');
+ const w=fotoImg.naturalWidth*escalaBase*zoom*k,h=fotoImg.naturalHeight*escalaBase*zoom*k;
+ ctx.drawImage(fotoImg,(W-w)/2+dx*k,(H-h)/2+dy*k,w,h);return c.toDataURL('image/jpeg',.9)}
+const enviarOriginal=$('enviar').onclick;
+$('enviar').onclick=()=>{if(fotoImg)url=fotoFinal();enviarOriginal();fotoImg=null;editor.hidden=true};
+
+// Perfil completo e personalizável
+const perfilEl=$('perfil'),avatarEl=perfilEl.querySelector('div'),usuarioEl=perfilEl.querySelector('div[style*="color:#5a5e6e"]');
+const extras=document.createElement('div');extras.style.cssText='display:grid;gap:6px;margin-top:6px';
+extras.innerHTML=`<div id="pfCategoria" style="color:#5a5e6e;font-size:13px"></div>
+<a id="pfLink" target="_blank" rel="noopener" style="color:#2340d9;font-weight:600;font-size:14px;text-decoration:none"></a>
+<div id="pfCidade" style="color:#5a5e6e;font-size:13px"></div>
+<div id="pfPrivado" hidden style="font-size:13px;font-weight:600">Conta privada</div>`;
+$('bio').after(extras);
+const formExtra=document.createElement('div');formExtra.style.cssText='display:grid;gap:8px';
+const campo=(id,ph)=>`<input id="${id}" placeholder="${ph}" aria-label="${ph}" style="min-height:44px;border:1px solid #d9dbe3;border-radius:12px;padding:0 12px">`;
+formExtra.innerHTML=`
+<label style="min-height:44px;border:1px solid #d9dbe3;border-radius:12px;display:flex;align-items:center;justify-content:center;font:600 13px Figtree,sans-serif;cursor:pointer">Trocar foto do perfil
+<input id="pfFoto" type="file" accept="image/*" style="position:absolute;opacity:0;width:1px;height:1px"></label>
+${campo('pfInUsuario','Usuário (@)')}
+${campo('pfInCategoria','Categoria (ex.: Fotografia)')}
+${campo('pfInLink','Link (ex.: seu site)')}
+${campo('pfInCidade','Cidade')}
+<label style="display:flex;align-items:center;gap:10px;font-size:14px;min-height:44px">
+<input id="pfInPrivado" type="checkbox" style="width:20px;height:20px"> Conta privada</label>
+<div style="display:flex;align-items:center;gap:10px;font-size:14px">Cor do perfil
+${['#2340d9','#b8406a','#1f5f7a','#4f7d46','#7a4f2f','#4a3a9c'].map(c=>`<button type="button" class="pfCor" data-cor="${c}" aria-label="Cor ${c}" style="width:36px;height:36px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #d9dbe3;background:${c}"></button>`).join('')}
+</div>`;
+$('form').insertBefore(formExtra,$('salvar'));
+let pf=store.get('perfilCompleto',{});
+function aplicarPerfil(){
+ if(pf.foto)avatarEl.style.background=`center/cover url("${pf.foto}")`;
+ else if(pf.cor)avatarEl.style.background=`linear-gradient(160deg,${pf.cor},#14161f)`;
+ if(pf.usuario)usuarioEl.textContent='@'+pf.usuario;
+ extras.querySelector('#pfCategoria').textContent=pf.categoria||'';
+ const link=extras.querySelector('#pfLink');
+ link.textContent=pf.link?pf.link.replace(/^https?:\/\//,''):'';link.href=pf.link?(pf.link.startsWith('http')?pf.link:'https://'+pf.link):'#';link.hidden=!pf.link;
+ extras.querySelector('#pfCidade').textContent=pf.cidade||'';
+ extras.querySelector('#pfPrivado').hidden=!pf.privado;
+ document.querySelector('header h1').style.color=pf.cor||'#2340d9';
+}
+const editarOriginal=$('editar').onclick;
+$('editar').onclick=()=>{editarOriginal();
+ formExtra.querySelector('#pfInUsuario').value=pf.usuario||usuarioEl.textContent.replace('@','');
+ formExtra.querySelector('#pfInCategoria').value=pf.categoria||'';
+ formExtra.querySelector('#pfInLink').value=pf.link||'';
+ formExtra.querySelector('#pfInCidade').value=pf.cidade||'';
+ formExtra.querySelector('#pfInPrivado').checked=!!pf.privado};
+formExtra.querySelector('#pfFoto').onchange=e=>{const f=e.target.files[0];if(!f)return;
+ const i=new Image();i.onload=()=>{const c=document.createElement('canvas');c.width=c.height=400;
+  const m=Math.min(i.naturalWidth,i.naturalHeight);
+  c.getContext('2d').drawImage(i,(i.naturalWidth-m)/2,(i.naturalHeight-m)/2,m,m,0,0,400,400);
+  pf.foto=c.toDataURL('image/jpeg',.85);aplicarPerfil()};i.src=URL.createObjectURL(f)};
+formExtra.querySelectorAll('.pfCor').forEach(b=>b.onclick=()=>{pf.cor=b.dataset.cor;delete pf.foto;aplicarPerfil()});
+const salvarPf=$('salvar').onclick;
+$('salvar').onclick=()=>{salvarPf();
+ pf.usuario=formExtra.querySelector('#pfInUsuario').value.trim().toLowerCase().replace(/^@/,'').replace(/\s+/g,'.')||pf.usuario;
+ pf.categoria=formExtra.querySelector('#pfInCategoria').value.trim();
+ pf.link=formExtra.querySelector('#pfInLink').value.trim();
+ pf.cidade=formExtra.querySelector('#pfInCidade').value.trim();
+ pf.privado=formExtra.querySelector('#pfInPrivado').checked;
+ store.set('perfilCompleto',pf);aplicarPerfil()};
+aplicarPerfil();
+
+// URL de cada conta: rede.jonatasnapivosk.com.br/#/@usuario
+const urlConta=u=>location.origin+'/'+u;
+const telaConta=document.createElement('section');
+telaConta.hidden=true;telaConta.style.cssText='flex:1;min-height:0;overflow-y:auto;padding:16px;text-align:center';
+document.querySelector('nav[aria-label="Principal"]').before(telaConta);
+const biosDemo={'marina.alves':'Praia, luz e fim de tarde.','caio.nunes':'Serra, neblina e café.','lia.souza':'Cores do caminho.','theo.lima':'Noite e cidade.','bia.rocha':'Retratos e ruas.'};
+const coresDemo=['#f2a65a,#b8406a','#6fc3b2,#1f5f7a','#e8d16b,#4f7d46','#a9b8ff,#4a3a9c','#ff9c8a,#7a2f4f'];
+let seguindo=store.get('seguindo',{});
+function mostrarConta(usuario){
+ const demo=usuariosBase.find(u=>u.usuario===usuario),eu=sessao(),minha=eu&&eu.usuario===usuario;
+ if(!demo&&!minha){telaConta.innerHTML='<p style="color:#5a5e6e">Conta não encontrada.</p>';telaConta.hidden=false;telas.forEach(t=>t.hidden=true);$('msgs').hidden=true;return}
+ const nome=minha?eu.nome:demo.nome,bio=minha?$('bio').textContent:(biosDemo[usuario]||'');
+ const cor=minha?(pf.cor||'#2340d9'):null,grad=minha?null:coresDemo[usuariosBase.indexOf(demo)%coresDemo.length];
+ const foto=minha&&pf.foto?`center/cover url("${pf.foto}")`:`linear-gradient(160deg,${grad||cor+',#14161f'})`;
+ telaConta.innerHTML=`
+ <button id="voltarConta" aria-label="Voltar" style="float:left;min-height:44px;min-width:44px;border:1px solid #d9dbe3;border-radius:12px;background:#fff;color:#14161f">‹</button>
+ <div style="clear:both;width:96px;height:96px;border-radius:50%;margin:0 auto;background:${foto}"></div>
+ <h2 style="margin:10px 0 2px">${nome}</h2><div style="color:#5a5e6e">@${usuario}</div>
+ <p>${bio}</p>
+ <p style="color:#2340d9;font-weight:600;font-size:13px;overflow-wrap:anywhere">${urlConta(usuario)}</p>
+ <div style="display:flex;justify-content:space-around"><div><b>${minha?$('grade').children.length:6}</b><br>publicações</div>
+ <div><b>${minha?248:120+usuario.length*17+(seguindo[usuario]?1:0)}</b><br>seguidores</div><div><b>${minha?180:90+usuario.length*11}</b><br>seguindo</div></div>
+ ${minha?'<button id="copiarUrl" style="min-height:44px;width:100%;margin-top:14px;border:0;border-radius:12px;background:#2340d9;color:#fff;font:700 14px Figtree,sans-serif">Copiar link do meu perfil</button>'
+ :`<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px">
+ <button id="seguirConta" style="min-height:44px;border:0;border-radius:12px;background:${seguindo[usuario]?'#eef0f6':'#2340d9'};color:${seguindo[usuario]?'#14161f':'#fff'};font:700 14px Figtree,sans-serif">${seguindo[usuario]?'Seguindo':'Seguir'}</button>
+ <button id="copiarUrl" style="min-height:44px;border:1px solid #d9dbe3;border-radius:12px;background:#fff;color:#14161f;font:600 14px Figtree,sans-serif">Copiar link</button></div>`}
+ <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:16px">
+ ${[0,1,2,3,4,5].map(i=>`<div style="aspect-ratio:1;background:linear-gradient(${160+i*25}deg,${grad||cor+',#14161f'})"></div>`).join('')}</div>`;
+ telas.forEach(t=>t.hidden=true);$('msgs').hidden=true;telaConta.hidden=false;
+ telaConta.querySelector('#voltarConta').onclick=()=>{history.pushState(null,'','/');rota()};
+ const copiar=telaConta.querySelector('#copiarUrl');
+ copiar.onclick=()=>navigator.clipboard&&navigator.clipboard.writeText(urlConta(usuario)).then(()=>{copiar.textContent='Link copiado!'});
+ const seguir=telaConta.querySelector('#seguirConta');
+ if(seguir)seguir.onclick=()=>{seguindo[usuario]=!seguindo[usuario];store.set('seguindo',seguindo);mostrarConta(usuario)};
+}
+function rota(){const m=location.pathname.match(/^\/@?([a-z0-9._]+)\/?$/i)||location.hash.match(/^#\/@?([a-z0-9._]+)$/i);
+ if(m&&m[1]!=='index.html')mostrarConta(m[1].toLowerCase());else{telaConta.hidden=true;ir(0)}}
+addEventListener('hashchange',rota);
+// Busca: tocar numa pessoa abre a URL dela
+[...$('pessoas').children].forEach((li,i)=>{const u=usuariosBase[i];if(!u)return;
+ li.style.cursor='pointer';li.onclick=()=>{history.pushState(null,'','/'+u.usuario);rota()}});
+// Compartilhar perfil copia a URL da conta
+$('partilhar').onclick=()=>{const eu=sessao(),u=(pf.usuario||(eu&&eu.usuario)||'seuusuario');
+ const ok=()=>$('copiado').textContent='Link copiado: '+urlConta(u),erro=()=>$('copiado').textContent=urlConta(u);
+ navigator.clipboard?navigator.clipboard.writeText(urlConta(u)).then(ok,erro):erro()};
+rota();
+</script>
+</body>
+</html>
